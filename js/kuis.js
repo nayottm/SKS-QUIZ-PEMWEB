@@ -1,6 +1,8 @@
 /* kuis.js — semua soal kuis.
    Format tiap soal: [pertanyaan, [pilihan...], indeks jawaban benar (mulai 0), penjelasan]
-   Q.jsx dipakai untuk latihan "valid atau salah" di Modul 3. */
+   Kuis mini (tanpa nomor dan huruf) didaftarkan di MINI beserta id kotaknya:
+   Q.jsx = "valid atau salah" Modul 3, Q.rt = route mana yang cocok (Modul 5),
+   Q.tw = apa yang terjadi (Modul 6). */
 
 /* ---------- quizzes ---------- */
 const Q={
@@ -36,11 +38,67 @@ const Q={
   ['<p>Total: {harga * jumlah}</p>',['Valid','Salah'],0,'Ekspresi di dalam {} dihitung lalu ditampilkan.'],
   ['<><h1>{judul}</h1><p>Isi</p></>',['Valid','Salah'],0,'Fragment membungkus beberapa elemen tanpa menambah div.'],
   ['<h1>judul</h1>   (maksudnya menampilkan variabel judul)',['Valid','Salah'],1,'Tanpa {} yang tampil adalah teks "judul". Tulis <h1>{judul}</h1>.']
+ ],
+ api:[
+  ['React di localhost:5173 memanggil Express di localhost:3000. Konsol browser menampilkan "blocked by CORS policy". Perbaikannya di…',['Kode fetch di React','Express: izinkan origin frontend, misalnya app.use(cors())','PostgreSQL','File index.html'],1,'Yang memutuskan boleh atau tidak adalah header dari server. Browser hanya menegakkan aturannya.'],
+  ['Server membalas 404. Apa yang terjadi pada await fetch(url)?',['Melempar error dan masuk catch','Berhasil; res.ok bernilai false','Mengembalikan null','Mengulang request otomatis'],1,'fetch hanya gagal untuk masalah jaringan. Status 4xx dan 5xx harus diperiksa lewat res.ok atau res.status.'],
+  ['useEffect(() => { muat(); }, []) menjalankan muat…',['Setiap render','Sekali setelah render pertama','Sebelum render pertama','Hanya saat tombol diklik'],1,'Dependency array kosong berarti tidak ada nilai yang ditunggu berubah, jadi efek berjalan sekali setelah mount.'],
+  ['Efek memanggil fetch lalu setProducts, tapi ditulis tanpa dependency array. Akibatnya…',['Data dimuat sekali','Loop: setiap render memicu fetch, setiap fetch memicu render','React menolak menjalankan efek','Data tidak pernah tampil'],1,'Tanpa array, efek berjalan setelah setiap render, termasuk render akibat setProducts.'],
+  ['Form disubmit dan seluruh halaman reload sehingga state hilang. Yang lupa ditulis adalah…',['e.stopPropagation()','e.preventDefault()','useEffect','res.json()'],1,'Perilaku bawaan form adalah mengirim lalu memuat halaman. preventDefault membatalkannya.'],
+  ['Cara menambah produk baru ke state products yang benar adalah…',['products.push(baru)','setProducts([...products, baru])','products = [...products, baru]','setProducts(products.push(baru))'],1,'State harus diganti dengan array baru. push mengubah array lama dan mengembalikan angka panjang array.'],
+  ['fetch POST dikirim dengan body: JSON.stringify(data) tetapi tanpa header Content-Type. Di Express, req.body…',['Terisi normal','Kosong ({} atau undefined) karena express.json() tidak membacanya','Berisi string JSON','Menyebabkan 500 otomatis'],1,'express.json() hanya mem-parse request dengan Content-Type application/json.']
+ ],
+ router:[
+  ['Apa beda utama <Link to="/produk"> dengan <a href="/produk"> di aplikasi React?',['Tidak ada','Link mengganti komponen tanpa memuat ulang halaman, jadi state tetap ada','a lebih cepat','Link hanya untuk alamat luar'],1,'a href membuat browser meminta halaman baru dan menjalankan ulang aplikasi dari awal.'],
+  ['Route path="/produk/:id", URL /produk/7. Nilai useParams().id adalah…',['7 (number)','"7" (string)','"/produk/7"','undefined'],1,'Parameter URL selalu string. Ubah dengan Number(id) sebelum dibandingkan dengan id angka.'],
+  ['Route yang dipakai untuk halaman 404 di frontend adalah…',['path="/404"','path="*"','path=""','path="/error"'],1,'Bintang menangkap semua alamat yang tidak cocok dengan route lain.'],
+  ['Child route di dalam layout dashboard tidak muncul, padahal URL-nya benar. Yang kemungkinan lupa ditulis di layout adalah…',['<Routes>','<Outlet />','<BrowserRouter>','useParams()'],1,'Outlet adalah tempat child route dirender di dalam elemen parent.'],
+  ['Setelah form login berhasil, aplikasi perlu pindah ke /dashboard dari dalam fungsi. Alat yang tepat…',['<Link>','useNavigate()','window.location.reload()','useParams()'],1,'navigate("/dashboard") berpindah halaman dari kode. Link adalah elemen yang harus diklik pengguna.'],
+  ['URL /produk?cari=buku. Cara membaca nilai "buku" adalah…',['useParams().cari','const [params] = useSearchParams(); params.get("cari")','props.cari','useNavigate("cari")'],1,'Query string dibaca dengan useSearchParams, bukan useParams.'],
+  ['Menu memakai NavLink. Apa yang dilakukan NavLink saat URL cocok dengan to-nya?',['Menonaktifkan link','Menambahkan kelas active','Memuat ulang halaman','Menghapus dirinya'],1,'Kelas active memudahkan memberi gaya pada menu yang sedang dibuka.']
+ ],
+ tailwind:[
+  ['Kelas p-4 di Tailwind menghasilkan…',['padding: 4px','padding: 1rem (16px)','padding: 4rem','margin: 1rem'],1,'Skala spasi berkelipatan 0,25rem, jadi 4 × 0,25rem = 1rem.'],
+  ['Elemen dengan className="flex-col md:flex-row" dilihat di layar 500px. Arah flex-nya…',['row','column','Tidak berlaku keduanya','Tergantung browser'],1,'Mobile-first: md: baru berlaku mulai 768px. Di 500px yang berlaku flex-col.'],
+  ['Di Tailwind v4 dengan Vite, baris yang ditulis di file CSS utama adalah…',['@tailwind base;','@import "tailwindcss";','<link tailwind>','import tailwind from "tailwind"'],1,'Tiga direktif @tailwind adalah cara versi 3.'],
+  ['Kode className={`text-${warna}-600`} dengan warna = "red" tidak memberi warna. Penyebabnya…',['Tailwind tidak punya warna merah','Tailwind hanya membuat kelas yang tertulis utuh di file sumber','Template string dilarang di JSX','Harus memakai class, bukan className'],1,'Tailwind memindai teks file. text-red-600 tidak pernah tertulis utuh, jadi CSS-nya tidak dibuat.'],
+  ['Kelas untuk mengubah warna latar saat kursor berada di atas tombol…',['bg-sky-700:hover','hover:bg-sky-700','on-hover-bg-sky-700','bg-hover-sky-700'],1,'Awalan keadaan ditulis di depan kelas: hover:, focus:, disabled:.'],
+  ['Kumpulan kelas yang menaruh isi di tengah secara horizontal dan vertikal adalah…',['flex items-center justify-center','text-center','block mx-auto','grid gap-4'],0,'items-center untuk sumbu silang, justify-center untuk sumbu utama.'],
+  ['Kelas yang sama panjang dipakai berulang di banyak tombol. Pendekatan yang dianjurkan…',['Salin di setiap tempat','Buat komponen React Tombol yang memuat className itu','Pindah kembali ke inline style','Hapus Tailwind'],1,'Komponen membuat perubahan terpusat, sama seperti pelajaran di Modul 3.']
+ ],
+ proyek:[
+  ['Di proyek Catatan Tugas, pengguna mengirim judul kosong. Siapa yang menolaknya sebelum database disentuh?',['Middleware validasiTugas di backend, sekaligus pemeriksaan di FormTugas','PostgreSQL','Prisma Client','React Router'],0,'Frontend mencegah request yang jelas salah, backend tetap memvalidasi karena request bisa dikirim tanpa frontend, misalnya lewat Postman.'],
+  ['Mengapa fungsi controller dibungkus tangkap(...) di routes/tugas.ts?',['Supaya error dari fungsi async diteruskan ke error handler lewat next(err)','Supaya route lebih cepat','Karena Prisma mewajibkannya','Supaya CORS aktif'],0,'Express 4 tidak menangkap Promise yang ditolak. Tanpa pembungkus, request menggantung saat query gagal.'],
+  ['Pengguna memilih filter Selesai. Apa yang berubah lebih dulu?',['URL menjadi /?status=selesai, lalu efek dengan [status] memuat ulang data','State daftar dikosongkan oleh Express','Halaman dimuat ulang oleh browser','Prisma membuat tabel baru'],0,'Filter disimpan di URL lewat setParams. Perubahan status memicu useEffect yang bergantung padanya.'],
+  ['Kategori "Kuliah" belum ada di database dan pengguna menambah tugas dengan kategori itu. Hasilnya…',['Kategori dibuat lalu dihubungkan, karena controller memakai connectOrCreate','Request ditolak 404','Tugas tersimpan tanpa kategori','Error P2025'],0,'connectOrCreate menghubungkan ke kategori yang ada, atau membuatnya jika belum ada. Ini mungkin karena nama kategori @unique.'],
+  ['Mengapa api.js memeriksa res.ok dan melempar Error?',['Karena fetch tidak menganggap 404 atau 500 sebagai error, sehingga komponen cukup memakai try/catch','Karena Express tidak mengirim status code','Supaya request dikirim ulang','Karena JSON.parse selalu gagal'],0,'Satu pemeriksaan di api.js membuat semua komponen menangani kegagalan dengan cara yang sama.'],
+  ['Kelas warna kategori disimpan di array WARNA_KATEGORI, bukan dirakit dengan `bg-${warna}-100`. Alasannya…',['Tailwind hanya membuat kelas yang namanya tertulis utuh di file sumber','Array lebih cepat dari template string','React melarang template string di className','Agar bisa disimpan di database'],0,'Tailwind memindai teks file saat build. Nama kelas hasil rakitan saat runtime tidak pernah dibuat CSS-nya.']
+ ],
+ rt:[
+  ['/produk/abc',['/produk/:id, lalu komponen menampilkan "tidak ditemukan"','path="*"','/produk'],0,':id menerima teks apa pun. Route cocok, komponen yang memeriksa datanya.'],
+  ['/dashboard',['DashboardLayout saja, Outlet kosong','DashboardLayout dengan Ringkasan (route index)','path="*"'],1,'Route index dirender di Outlet saat URL tepat sama dengan path parent.'],
+  ['/produk?cari=pen',['/produk/:id dengan id "?cari=pen"','/produk; cari dibaca lewat useSearchParams','path="*"'],1,'Query string tidak ikut dicocokkan dengan path.'],
+  ['/dashboard/pengaturan',['DashboardLayout dengan Profil','path="*"','/dashboard (index)'],1,'Tidak ada child "pengaturan", jadi route bintang yang cocok.']
+ ],
+ tw:[
+  ['<div className="hidden md:block">…</div> di layar ponsel 390px',['Tampil','Tersembunyi'],1,'hidden berlaku di semua ukuran; md:block baru menimpanya mulai 768px.'],
+  ['<p className="text-sm md:text-lg"> di layar laptop 1280px',['text-sm','text-lg'],1,'1280 ≥ 768, jadi md:text-lg ikut berlaku dan menimpa text-sm.'],
+  ['<div className="p-4 p-8"> menghasilkan padding…',['Selalu 2rem','Tidak bisa dipastikan dari urutan di className'],1,'Urutan di className tidak menentukan pemenang; urutan di file CSS yang menentukan. Jangan pakai dua kelas yang saling bertentangan.'],
+  ['className={aktif ? "bg-green-500" : "bg-slate-300"}',['Bekerja','Tidak bekerja'],0,'Kedua nama kelas tertulis utuh di file, jadi Tailwind membuat keduanya.']
  ]
 };
+const MINI={jsx:'jsxq',rt:'rtq',tw:'twq'};
+/* urutan pilihan diacak tetap (seed dari id + nomor soal) supaya jawaban tidak selalu di posisi yang sama.
+   data-j tetap indeks asli, jadi progres yang tersimpan tidak berubah. Pilihan dua (Valid/Salah) tidak diacak. */
+function urutanPilihan(id,i,n){
+ const idx=[...Array(n).keys()];if(n<3)return idx;
+ let h=2166136261;for(const c of id+'#'+i)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;
+ for(let k=n-1;k>0;k--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const r=h%(k+1);[idx[k],idx[r]]=[idx[r],idx[k]]}
+ return idx;
+}
 function renderQuiz(id){
- const mini=id==='jsx',box=$('#'+(mini?'jsxq':'quiz-'+id)),ans=saved.quiz[id]||{};
- box.innerHTML=Q[id].map((q,i)=>{const a=ans[i];const done=a!==undefined;return `<div class="q ${mini?'mini':''}"><p class="qt">${mini?'':(i+1)+'. '}${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button data-q="${id}" data-i="${i}" data-j="${j}" ${done?'disabled':''} class="${done&&j===q[2]?'right':done&&j===a?'wrong':''}">${mini?'':`<i>${'ABCD'[j]}</i>`}${esc(o)}</button>`).join('')}</div>${done?`<p class="fb ${a===q[2]?'ok':'no'}">${a===q[2]?'Benar. ':'Belum tepat. '}${esc(q[3])}</p>`:''}</div>`}).join('');
+ const mini=!!MINI[id],box=$('#'+(mini?MINI[id]:'quiz-'+id)),ans=saved.quiz[id]||{};
+ box.innerHTML=Q[id].map((q,i)=>{const a=ans[i];const done=a!==undefined;return `<div class="q ${mini?'mini':''}"><p class="qt">${mini?'':(i+1)+'. '}${esc(q[0])}</p><div class="opts">${urutanPilihan(id,i,q[1].length).map((j,pos)=>[q[1][j],j,pos]).map(([o,j,pos])=>`<button data-q="${id}" data-i="${i}" data-j="${j}" ${done?'disabled':''} class="${done&&j===q[2]?'right':done&&j===a?'wrong':''}">${mini?'':`<i>${'ABCD'[pos]}</i>`}${esc(o)}</button>`).join('')}</div>${done?`<p class="fb ${a===q[2]?'ok':'no'}">${a===q[2]?'Benar. ':'Belum tepat. '}${esc(q[3])}</p>`:''}</div>`}).join('');
  if(!mini){const n=Object.keys(ans).length,ok=Q[id].filter((q,i)=>ans[i]===q[2]).length;$('#score-'+id).textContent=n?`Skor ${ok} dari ${Q[id].length}`:'';$('#nav-'+id).textContent=n?`${ok}/${Q[id].length}`:''}
 }
 document.addEventListener('click',e=>{
@@ -49,4 +107,4 @@ document.addEventListener('click',e=>{
  const r=e.target.closest('[data-reset]');
  if(r){delete saved.quiz[r.dataset.reset];save();renderQuiz(r.dataset.reset)}
 });
-['express','prisma','react','jsx'].forEach(renderQuiz);
+['express','prisma','react','api','router','tailwind','proyek',...Object.keys(MINI)].forEach(renderQuiz);

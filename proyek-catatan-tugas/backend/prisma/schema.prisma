@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Tugas {
+  id         Int       @id @default(autoincrement())
+  judul      String
+  catatan    String?
+  selesai    Boolean   @default(false)
+  dibuat     DateTime  @default(now())
+  kategori   Kategori? @relation(fields: [kategoriId], references: [id])
+  kategoriId Int?
+}
+
+model Kategori {
+  id    Int     @id @default(autoincrement())
+  nama  String  @unique
+  tugas Tugas[]
+}

@@ -26,6 +26,10 @@ const HIASAN=[
  ['#express .mhead',[{b:'-26px',r:'6%',s:120,k:'#ffffff',c:'#ffd166',n:5,w:1,a:'bob'},{t:'18px',r:'22%',s:42,k:'#ffd1e0',c:'#ff8f6b',n:6,a:'spin'}]],
  ['#prisma .mhead',[{b:'-20px',r:'4%',s:110,k:'#ffd1e0',c:'#fff1a8',n:6,w:1,a:'bob'},{t:'22px',r:'20%',s:38,k:'#ffffff',c:'#ffd166',n:5,a:'spin'}]],
  ['#react .mhead',[{b:'-24px',r:'6%',s:116,k:'#ffffff',c:'#ffb3cf',n:5,w:1,a:'bob'},{t:'16px',r:'21%',s:40,k:'#ffd1e0',c:'#ffd166',n:5,a:'spin'}]],
+ ['#api .mhead',[{b:'-22px',r:'5%',s:112,k:'#ffd1e0',c:'#ffd166',n:6,w:1,a:'bob'},{t:'20px',r:'22%',s:40,k:'#ffffff',c:'#b5f0d0',n:5,a:'spin'}]],
+ ['#router .mhead',[{b:'-24px',r:'7%',s:114,k:'#ffffff',c:'#ff8fb8',n:5,w:1,a:'bob'},{t:'18px',r:'20%',s:38,k:'#fff1a8',c:'#ff8fb8',n:6,a:'spin'}]],
+ ['#tailwind .mhead',[{b:'-20px',r:'5%',s:110,k:'#d6f5e3',c:'#ffd166',n:6,w:1,a:'bob'},{t:'20px',r:'21%',s:40,k:'#ffffff',c:'#ffb3cf',n:5,a:'spin'}]],
+ ['#proyek .mhead',[{b:'-24px',r:'6%',s:118,k:'#ffffff',c:'#ffd166',n:5,w:1,a:'bob'},{t:'18px',r:'22%',s:40,k:'#ffb3cf',c:'#fff1a8',n:6,a:'spin'}]],
  ['.kamus',[{t:'24px',r:'4%',s:80,k:'#ff8fb8',c:'#ffd166',n:6,w:1,a:'bob'}]],
  ['.finale',[{t:'30px',r:'5%',s:86,k:'#ffb3cf',c:'#ffd166',n:5,w:1,a:'bob'},{b:'40px',r:'16%',s:36,k:'#d8b9ff',c:'#fff1a8',n:6,a:'spin'}]]
 ];

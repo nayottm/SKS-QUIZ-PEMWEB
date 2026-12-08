@@ -50,6 +50,7 @@
 
 /* ---------- header & jalur ---------- */
 .cute .rd.e{background:#ff8f6b}.cute .rd.p{background:#ec4f92}.cute .rd.r{background:#b07fe8}
+.cute .rd.a{background:#8e6be0}.cute .rd.n{background:#e0457b}.cute .rd.t{background:#2fa36b}
 .cute .brand{color:var(--pink)}
 .cute .st .dot{border-width:6px}
 .cute .train{background:var(--pink);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;box-shadow:0 4px 12px rgba(236,79,146,.35)}
@@ -69,6 +70,9 @@
 .cute #express{--lc:#ff8f6b;--lb:#ffb39a;--lt:#5a2440}
 .cute #prisma{--lc:#ec4f92;--lb:#ff7fb0;--lt:#ffffff}
 .cute #react{--lc:#b07fe8;--lb:#c9a2f2;--lt:#3f1f5c}
+.cute #api{--lc:#8e6be0;--lb:#b9a3f5;--lt:#2f1d5c}
+.cute #router{--lc:#e0457b;--lb:#ff9cbf;--lt:#5a1730}
+.cute #tailwind{--lc:#2fa36b;--lb:#a8e6c4;--lt:#1d4a33}
 .cute .mhead{position:relative;overflow:hidden;border-radius:0 0 44px 44px}
 .cute .mhead .wrap{position:relative;z-index:1}
 .cute .mhead .big{box-shadow:0 6px 0 rgba(0,0,0,.08)}
@@ -92,7 +96,32 @@
 .cute .q .opts button i{background:#ffe1ec;color:#a33a6c}
 .cute .q .opts button:hover:not(:disabled){border-color:var(--pink)}
 .cute .q .opts button.right{background:var(--ok)}.cute .q .opts button.wrong{background:var(--err)}
+.cute .q .opts button.pick{border-color:var(--pink);box-shadow:inset 0 0 0 1px var(--pink);background:#fff5f9}
+.cute .q .opts button.pick i{background:var(--pink);color:#fff}
+/* ujian akhir: pita pink muda, jalur plum */
+.cute #ujian{--lc:#6b2a4d;--lb:#ffd6e7;--lt:#5a2440}
+.cute .rd.u{background:#6b2a4d;color:#ffd6e7}
 .cute .sitem pre{border-radius:16px}
+/* modul 4-6: aplikasi mini, browser mini, playground */
+.cute .hp{border-color:var(--pink2);border-radius:28px;background:#fff}
+.cute .hp-list li{background:#fff0f6;border-radius:14px}
+.cute .hp-list button,.cute .hp-err button{border-radius:12px;border-color:var(--pink2)}
+.cute .brow{border-color:var(--pink2);border-radius:22px}
+.cute .brow-bar{background:#ffeef4;border-bottom-color:var(--pink2)}
+.cute .brow-isi .grid a{border-color:var(--pink2);border-radius:16px}
+.cute .twframe{border-color:var(--pink2);border-radius:20px;background:repeating-linear-gradient(45deg,#fff0f6 0 10px,transparent 10px 20px)}
+.cute .bp span{background:#ffe1ec;color:#a33a6c}.cute .bp span.on{background:var(--lc);color:#fff}
+.cute .twlebar input{accent-color:var(--pink)}
+/* proyek akhir */
+.cute #proyek{--lc:#a33a6c;--lb:#ffc2d9;--lt:#5a2440}
+.cute .rd.c{background:#a33a6c}
+.cute .pj-mock,.cute .pj-ket,.cute .pj-tg{border-color:var(--pink2);border-radius:22px}
+.cute .pj-tg[open]{border-color:var(--pink)}
+.cute .pj-tree button{border-radius:12px}
+.cute .pj-tree button.on,.cute .sk-steps li.on button{background:#6b2a4d}
+.cute .pj-tree button:hover,.cute .sk-steps button:hover{background:#ffe1ec}
+.cute .sk-steps button::before{background:#ffe1ec}
+.cute pre.pj-code{border-radius:18px}
 
 /* ---------- kamus ---------- */
 .cute .edge-tab{background:var(--pink);border-color:var(--pink);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;border-radius:18px 0 0 18px;box-shadow:-4px 4px 16px rgba(236,79,146,.3)}

@@ -14,14 +14,14 @@
 <body>
 <header class="top"><div class="wrap">
  <div class="toprow">
-  <div class="brand"><span class="rd e">E</span><span class="rd p">P</span><span class="rd r">R</span><span>Modul Pemrograman Web</span></div>
+  <div class="brand"><span class="rd e">E</span><span class="rd p">P</span><span class="rd r">R</span><span class="rd a">A</span><span class="rd n">N</span><span class="rd t">T</span><span>Modul Pemrograman Web</span></div>
   <div class="seg tema" id="tema" role="group" aria-label="Tema tampilan"><button data-tema="default" aria-pressed="true" class="on">Default</button><button data-tema="cute" aria-pressed="false">Cute ✿</button></div>
  </div>
  <div class="hero">
   <h1>Satu request, dari tombol sampai database</h1>
   <div>
-   <p>Materi Express API, Prisma &amp; PostgreSQL, dan React dalam satu peta. Kirim request di bawah dan ikuti perjalanannya.</p>
-   <div class="legend"><span><i style="background:var(--cy)"></i>React</span><span><i style="background:var(--or)"></i>Express</span><span><i style="background:var(--bl)"></i>Prisma &amp; PostgreSQL</span></div>
+   <p>Materi minggu 9 sampai 14 dalam satu peta: Express API, Prisma &amp; PostgreSQL, React, integrasi API, React Router, dan Tailwind CSS. Kirim request di bawah dan ikuti perjalanannya.</p>
+   <div class="legend"><span><i style="background:var(--cy)"></i>React</span><span><i style="background:var(--or)"></i>Express</span><span><i style="background:var(--bl)"></i>Prisma &amp; PostgreSQL</span><span><i style="background:var(--vi)"></i>Integrasi API</span><span><i style="background:var(--mg)"></i>Router</span><span><i style="background:var(--gr)"></i>Tailwind</span></div>
   </div>
  </div>
 
@@ -71,7 +71,12 @@
  <a href="#express"><span class="rd e">E</span>Express API<span class="sc" id="nav-express"></span></a>
  <a href="#prisma"><span class="rd p">P</span>Prisma &amp; PostgreSQL<span class="sc" id="nav-prisma"></span></a>
  <a href="#react"><span class="rd r">R</span>React<span class="sc" id="nav-react"></span></a>
+ <a href="#api"><span class="rd a">A</span>Integrasi API<span class="sc" id="nav-api"></span></a>
+ <a href="#router"><span class="rd n">N</span>React Router<span class="sc" id="nav-router"></span></a>
+ <a href="#tailwind"><span class="rd t">T</span>Tailwind CSS<span class="sc" id="nav-tailwind"></span></a>
  <a href="#tugas">Tugas</a>
+ <a href="#proyek"><span class="rd c">C</span>Proyek akhir<span class="sc" id="nav-proyek"></span></a>
+ <a href="#ujian"><span class="rd u">U</span>Ujian akhir<span class="sc" id="nav-ujian"></span></a>
 </div></nav>
 
 <!-- ============ KAMUS ISTILAH: panel tepi kanan (seperti Edge Panel) ============
@@ -421,35 +426,753 @@ export default defineConfig({
  </div></div>
 </section>
 
+<!-- ============ MODUL 4: Integrasi API (event, state, effect, fetch, error) ============ -->
+<section id="api">
+ <div class="mhead"><div class="wrap">
+  <div class="big">A</div>
+  <div>
+   <p class="wk">Modul 4, Integrasi API</p>
+   <h2>Menyambungkan React ke Express</h2>
+   <p>React dan Express sudah bisa berjalan sendiri-sendiri. Di modul ini keduanya disambung: tombol di React memicu event, event mengubah state atau mengirim request dengan fetch, dan response JSON dari Express ditampilkan kembali. Termasuk saat jaringan lambat atau server gagal.</p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+
+  <div class="stop">
+   <h3>Dua aplikasi, dua port</h3>
+   <div class="two" style="margin-top:12px">
+    <div class="terms" style="grid-template-columns:minmax(0,1fr);gap:18px">
+     <div><h4>Frontend: Vite di port 5173</h4><p>Menyajikan file React ke browser. Kode React berjalan di browser pengguna, bukan di server.</p></div>
+     <div><h4>Backend: Express di port 3000</h4><p>Menerima request, mengolah data lewat Prisma, lalu membalas JSON.</p></div>
+     <div><h4>CORS</h4><p>Port berbeda berarti origin berbeda. Browser memblokir response dari origin lain kecuali server mengizinkannya, misalnya dengan middleware <code>cors()</code>.</p></div>
+    </div>
+    <pre><code>// backend: app.ts
+import cors from 'cors';
+app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(express.json());   // agar req.body terbaca
+
+// frontend: src/api.js
+export const API = 'http://localhost:3000';
+
+// tanpa cors(), konsol browser menampilkan:
+// "blocked by CORS policy: No 'Access-Control-
+//  Allow-Origin' header is present"</code></pre>
+   </div>
+   <p class="note">Error CORS muncul di browser, bukan di Postman. Postman bukan browser, jadi tidak menerapkan aturan origin.</p>
+  </div>
+
+  <div class="stop">
+   <h3>Event dan state</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0">Event adalah aksi pengguna: klik, ketik, kirim form. Di JSX, event dipasang dengan atribut seperti <code>onClick</code>, <code>onChange</code>, dan <code>onSubmit</code> yang menerima <b>fungsi</b>, bukan hasil pemanggilan fungsi.</p>
+     <p>State adalah data milik komponen yang bisa berubah. Memanggil fungsi set dari <code>useState</code> membuat React merender ulang komponen dengan nilai baru.</p>
+     <div class="terms" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px">
+      <div><h4>Controlled input</h4><p>Nilai input diambil dari state dan setiap ketikan menyimpan <code>e.target.value</code> ke state.</p></div>
+      <div><h4>preventDefault</h4><p>Form bawaan browser memuat ulang halaman saat disubmit. <code>e.preventDefault()</code> mencegahnya.</p></div>
+      <div><h4>Jangan ubah langsung</h4><p><code>items.push(x)</code> tidak memicu render. Buat array baru: <code>[...items, x]</code>.</p></div>
+      <div><h4>Fungsi, bukan panggilan</h4><p><code>onClick={hapus}</code> benar. <code>onClick={hapus()}</code> langsung jalan saat render.</p></div>
+     </div>
+    </div>
+    <pre><code>function FormProduk({ onTambah }) {
+  const [nama, setNama] = useState('');
+
+  function kirim(e) {
+    e.preventDefault();          // jangan reload
+    if (!nama.trim()) return;
+    onTambah(nama);
+    setNama('');                 // kosongkan input
+  }
+
+  return (
+    &lt;form onSubmit={kirim}&gt;
+      &lt;input
+        value={nama}
+        onChange={e =&gt; setNama(e.target.value)}
+      /&gt;
+      &lt;button&gt;Simpan&lt;/button&gt;
+    &lt;/form&gt;
+  );
+}</code></pre>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>useEffect: menjalankan kode setelah render</h3>
+   <p>Mengambil data dari API adalah efek samping: sesuatu di luar proses menggambar tampilan. Tempatnya di <code>useEffect</code>, bukan langsung di badan komponen. Dependency array menentukan kapan efek dijalankan lagi.</p>
+   <div class="two" style="margin-top:14px">
+    <div class="scroll"><table class="tbl">
+     <thead><tr><th>Penulisan</th><th>Efek berjalan</th></tr></thead>
+     <tbody>
+      <tr><td class="mono">useEffect(fn)</td><td>Setelah <b>setiap</b> render. Jika fn mengubah state, terjadi loop.</td></tr>
+      <tr><td class="mono">useEffect(fn, [])</td><td>Sekali, setelah render pertama. Cocok untuk memuat data awal.</td></tr>
+      <tr><td class="mono">useEffect(fn, [id])</td><td>Setelah render pertama dan setiap kali <code>id</code> berubah.</td></tr>
+      <tr><td class="mono">return () =&gt; …</td><td>Cleanup: dijalankan sebelum efek berikutnya dan saat komponen dilepas.</td></tr>
+     </tbody>
+    </table></div>
+    <pre><code>useEffect(() =&gt; {
+  const ctrl = new AbortController();
+  fetch(`${API}/products/${id}`, { signal: ctrl.signal })
+    .then(res =&gt; res.json())
+    .then(setProduk);
+  return () =&gt; ctrl.abort();   // batalkan jika id berganti
+}, [id]);</code></pre>
+   </div>
+   <p class="note">Dalam mode pengembangan, <code>&lt;StrictMode&gt;</code> menjalankan efek dua kali untuk memeriksa cleanup. Wajar jika di tab Network terlihat dua request saat development.</p>
+  </div>
+
+  <div class="stop">
+   <h3>fetch, loading, dan error</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0">Komponen yang memuat data hampir selalu punya tiga state: <code>loading</code>, <code>error</code>, dan datanya. Tampilan dipilih dari ketiganya.</p>
+     <div class="terms" style="grid-template-columns:minmax(0,1fr);gap:16px">
+      <div><h4>fetch tidak melempar error untuk 404 atau 500</h4><p>Promise dari fetch hanya gagal jika jaringan putus atau request diblokir. Status 4xx dan 5xx tetap dianggap berhasil, jadi periksa <code>res.ok</code> sendiri.</p></div>
+      <div><h4>res.json() juga async</h4><p>Body dibaca bertahap, jadi perlu <code>await res.json()</code>.</p></div>
+      <div><h4>POST perlu header dan body string</h4><p>Kirim <code>'Content-Type': 'application/json'</code> dan <code>JSON.stringify(data)</code>. Tanpa header itu, <code>express.json()</code> tidak mengisi <code>req.body</code>.</p></div>
+      <div><h4>finally</h4><p>Matikan loading di <code>finally</code> agar berjalan baik saat berhasil maupun gagal.</p></div>
+     </div>
+    </div>
+    <pre><code>const [products, setProducts] = useState([]);
+const [loading, setLoading] = useState(true);
+const [error, setError] = useState(null);
+
+async function muat() {
+  setLoading(true); setError(null);
+  try {
+    const res = await fetch(`${API}/products`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    setProducts(await res.json());
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
+  }
+}
+useEffect(() =&gt; { muat(); }, []);
+
+async function tambah(data) {
+  const res = await fetch(`${API}/products`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const body = await res.json();
+  if (!res.ok) throw new Error(body.error);
+  setProducts(prev =&gt; [...prev, body]);
+}
+
+if (loading) return &lt;p&gt;Memuat…&lt;/p&gt;;
+if (error) return &lt;p&gt;Gagal: {error}&lt;/p&gt;;</code></pre>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: aplikasi React yang memanggil API</h3>
+   <p>Aplikasi di kanan memanggil server simulator di bagian atas halaman, jadi datanya sama. Ganti kondisi jaringan, matikan pengaman di kode, lalu lihat bagaimana state dan tampilannya berubah.</p>
+   <div class="two" style="margin-top:16px">
+    <div>
+     <div class="explain">
+      <h4>Kondisi jaringan dan server</h4>
+      <div class="kondisi" id="apiNet"></div>
+      <h4 style="margin-top:16px">Kode komponen</h4>
+      <label class="check" style="margin-top:8px"><input type="checkbox" id="apiOk" checked> Periksa <code>res.ok</code> sebelum memakai data</label>
+      <label class="check"><input type="checkbox" id="apiDep" checked> Tulis <code>[]</code> di useEffect</label>
+      <label class="check"><input type="checkbox" id="apiPrev" checked> Matikan tombol saat request berjalan</label>
+      <div class="row" style="margin-top:14px"><button class="btn go" id="apiMount">Pasang ulang komponen</button></div>
+     </div>
+     <div class="board" style="margin-top:14px">
+      <div class="row" style="justify-content:space-between"><h3 style="font-size:17px">State komponen</h3><span class="pill" id="apiReq">0 request</span></div>
+      <pre class="stinsp" id="apiState"><code></code></pre>
+      <h3 style="font-size:17px;margin-top:14px">Urutan kejadian</h3>
+      <ol class="alog" id="apiLog"></ol>
+     </div>
+    </div>
+    <div>
+     <div class="hp" id="apiApp" aria-live="polite"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: urutan saat form disubmit</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0">Pengguna mengetik nama produk lalu menekan Simpan. Dari klik itu sampai produk baru muncul di daftar, kode di frontend dan backend bergantian bekerja.</p>
+     <p class="note">Jika salah satu langkah dilewati, akibatnya mudah dikenali: tanpa <code>preventDefault</code> halaman reload, tanpa <code>JSON.stringify</code> server menerima <code>[object Object]</code>, tanpa set state daftar tidak berubah walau data sudah masuk database.</p>
+    </div>
+    <div class="explain">
+     <h4>Klik langkah sesuai urutan yang benar</h4>
+     <ul class="order" id="orderApi"></ul>
+     <ol class="chosen" id="chosenApi"></ol>
+     <p class="fb" id="orderApiFb"></p>
+     <button class="btn" id="orderApiReset" style="margin-top:10px">Ulangi</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop end">
+   <h3>Kuis Modul 4</h3>
+   <div class="quiz" id="quiz-api"></div>
+   <div class="row"><span class="score" id="score-api"></span><button class="btn" data-reset="api">Ulangi kuis</button></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ MODUL 5: React Router ============ -->
+<section id="router">
+ <div class="mhead"><div class="wrap">
+  <div class="big">N</div>
+  <div>
+   <p class="wk">Modul 5, React Router</p>
+   <h2>Banyak halaman tanpa memuat ulang</h2>
+   <p>Aplikasi React berjalan di satu file HTML. Supaya tetap punya alamat seperti <code>/produk/2</code> yang bisa dibagikan, di-bookmark, dan dipakai tombol Back, kita memetakan URL ke komponen dengan React Router.</p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+
+  <div class="stop">
+   <h3>Multi-page dan single-page</h3>
+   <div class="terms">
+    <div><h4>Multi-page</h4><p>Setiap klik link meminta HTML baru ke server. Halaman berkedip, semua JavaScript dimuat ulang, dan state di memori hilang.</p></div>
+    <div><h4>Single-page application</h4><p>Server mengirim satu <code>index.html</code>. Saat link diklik, router mengganti komponen dan memperbarui URL lewat History API browser, tanpa request HTML baru.</p></div>
+    <div><h4>Tugas router</h4><p>Membaca URL, memilih komponen yang cocok, dan menyediakan alat navigasi seperti <code>Link</code> dan <code>useNavigate</code>.</p></div>
+    <div><h4>Catatan deploy</h4><p>Saat pengguna membuka <code>/produk/2</code> langsung, server harus tetap mengirim <code>index.html</code>. Vite melakukannya saat development; hosting perlu diatur.</p></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Memasang router</h3>
+   <p>Mulai versi 7, paketnya bernama <code>react-router</code>. Proyek yang memakai versi 6 mengimpor dari <code>react-router-dom</code>; komponen dan hook di bawah sama di kedua versi.</p>
+   <div class="two" style="margin-top:14px">
+    <pre><code>// terminal
+npm install react-router
+
+// src/main.jsx
+import { BrowserRouter } from 'react-router';
+
+createRoot(document.getElementById('root')).render(
+  &lt;BrowserRouter&gt;
+    &lt;App /&gt;
+  &lt;/BrowserRouter&gt;
+);</code></pre>
+    <pre><code>// src/App.jsx
+import { Routes, Route, NavLink } from 'react-router';
+
+export default function App() {
+  return (
+    &lt;&gt;
+      &lt;nav&gt;
+        &lt;NavLink to="/"&gt;Beranda&lt;/NavLink&gt;
+        &lt;NavLink to="/produk"&gt;Produk&lt;/NavLink&gt;
+      &lt;/nav&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Beranda /&gt;} /&gt;
+        &lt;Route path="/produk" element={&lt;DaftarProduk /&gt;} /&gt;
+        &lt;Route path="/produk/:id" element={&lt;DetailProduk /&gt;} /&gt;
+        &lt;Route path="*" element={&lt;TidakDitemukan /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+   </div>
+   <div class="terms" style="margin-top:20px">
+    <div><h4>Routes dan Route</h4><p><code>Routes</code> memilih satu <code>Route</code> yang paling cocok dengan URL, lalu merender <code>element</code>-nya.</p></div>
+    <div><h4>Link</h4><p>Pengganti <code>&lt;a href&gt;</code> untuk alamat di dalam aplikasi. Tidak memuat ulang halaman, jadi state tetap ada.</p></div>
+    <div><h4>NavLink</h4><p>Link yang tahu dirinya aktif. Ia mendapat kelas <code>active</code> saat URL cocok, berguna untuk menu.</p></div>
+    <div><h4>path="*"</h4><p>Menangkap semua alamat yang tidak cocok dengan route lain: halaman 404 di sisi frontend.</p></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: browser mini</h3>
+   <p>Ketik alamat di address bar atau klik link di dalam halaman. Route yang cocok menyala di kode, dan nilai dari hook ditampilkan di bawahnya. Tambahkan barang ke keranjang, lalu bandingkan <code>Link</code> dengan <code>&lt;a href&gt;</code>.</p>
+   <div class="row" style="margin-top:12px">
+    <div class="seg" role="group" aria-label="Jenis link di menu"><button id="rtLink" class="on">Menu memakai Link</button><button id="rtA">Menu memakai &lt;a href&gt;</button></div>
+   </div>
+   <div class="two" style="margin-top:14px">
+    <div>
+     <div class="brow">
+      <div class="brow-bar">
+       <button id="rtBack" aria-label="Kembali">‹</button><button id="rtFwd" aria-label="Maju">›</button>
+       <form id="rtForm"><span>localhost:5173</span><label for="rtUrl" class="sr">Alamat</label><input id="rtUrl" autocomplete="off" spellcheck="false"></form>
+      </div>
+      <div class="brow-page"><div id="rtPage"></div><div class="brow-reload" id="rtReload" hidden>Memuat ulang seluruh halaman…</div></div>
+     </div>
+     <p class="muted" style="margin-top:8px">Coba: <button class="chip" data-go="/produk/2">/produk/2</button> <button class="chip" data-go="/produk?cari=bu">/produk?cari=bu</button> <button class="chip" data-go="/dashboard/profil">/dashboard/profil</button> <button class="chip" data-go="/halaman-hilang">/halaman-hilang</button></p>
+    </div>
+    <div>
+     <pre class="rtcode" id="rtCode"><code></code></pre>
+     <dl class="rtinfo" id="rtInfo"></dl>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Parameter, query, rute bersarang, dan navigasi dari kode</h3>
+   <div class="two" style="margin-top:12px">
+    <pre><code>// /produk/2  →  id = "2"  (selalu string)
+function DetailProduk() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const produk = products.find(p =&gt; p.id === Number(id));
+  if (!produk) return &lt;p&gt;Produk tidak ditemukan&lt;/p&gt;;
+  return (
+    &lt;&gt;
+      &lt;h2&gt;{produk.name}&lt;/h2&gt;
+      &lt;button onClick={() =&gt; navigate('/produk')}&gt;
+        Kembali
+      &lt;/button&gt;
+    &lt;/&gt;
+  );
+}
+
+// /produk?cari=bu  →  cari = "bu"
+const [params, setParams] = useSearchParams();
+const cari = params.get('cari') ?? '';
+setParams({ cari: 'pen' });   // URL ikut berubah</code></pre>
+    <pre><code>// rute bersarang: layout dengan &lt;Outlet /&gt;
+&lt;Route path="/dashboard" element={&lt;DashboardLayout /&gt;}&gt;
+  &lt;Route index element={&lt;Ringkasan /&gt;} /&gt;
+  &lt;Route path="profil" element={&lt;Profil /&gt;} /&gt;
+&lt;/Route&gt;
+
+function DashboardLayout() {
+  return (
+    &lt;div className="dashboard"&gt;
+      &lt;aside&gt;Menu dashboard&lt;/aside&gt;
+      &lt;Outlet /&gt;   {/* Ringkasan atau Profil */}
+    &lt;/div&gt;
+  );
+}
+
+// setelah login berhasil, pindah halaman
+navigate('/dashboard', { replace: true });</code></pre>
+   </div>
+   <div class="terms" style="margin-top:20px">
+    <div><h4>useParams</h4><p>Membaca bagian dinamis seperti <code>:id</code>. Nilainya string, jadi bandingkan dengan <code>Number(id)</code>.</p></div>
+    <div><h4>useSearchParams</h4><p>Membaca dan mengubah query string setelah <code>?</code>. Cocok untuk filter dan pencarian yang ingin bisa dibagikan.</p></div>
+    <div><h4>Outlet</h4><p>Tempat child route dirender di dalam layout parent. Path child ditulis relatif, tanpa <code>/</code> di depan.</p></div>
+    <div><h4>useNavigate</h4><p>Pindah halaman dari kode, misalnya setelah form berhasil disimpan. <code>replace: true</code> mengganti entri history.</p></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: route mana yang cocok?</h3>
+   <p>Gunakan route di <code>App.jsx</code> pada bagian latihan browser mini di atas.</p>
+   <div class="quiz" id="rtq"></div>
+  </div>
+
+  <div class="stop end">
+   <h3>Kuis Modul 5</h3>
+   <div class="quiz" id="quiz-router"></div>
+   <div class="row"><span class="score" id="score-router"></span><button class="btn" data-reset="router">Ulangi kuis</button></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ MODUL 6: Tailwind CSS ============ -->
+<section id="tailwind">
+ <div class="mhead"><div class="wrap">
+  <div class="big">T</div>
+  <div>
+   <p class="wk">Modul 6, Tailwind CSS</p>
+   <h2>Tailwind: gaya ditulis sebagai kelas kecil</h2>
+   <p>Alih-alih menulis aturan CSS di file terpisah lalu memberi nama kelas, Tailwind menyediakan ribuan kelas kecil yang masing-masing mengatur satu hal. Tampilan disusun langsung di <code>className</code> komponen React.</p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+
+  <div class="stop">
+   <h3>Utility-first</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <h4>CSS biasa</h4>
+     <pre><code>/* Kartu.css */
+.kartu {
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: white;
+  box-shadow: 0 4px 6px rgb(0 0 0 / .1);
+}
+.kartu-judul {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+&lt;div className="kartu"&gt;
+  &lt;h3 className="kartu-judul"&gt;Buku&lt;/h3&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+    <div>
+     <h4>Tailwind</h4>
+     <pre><code>&lt;div className="p-4 rounded-lg bg-white shadow-md"&gt;
+  &lt;h3 className="text-lg font-bold"&gt;Buku&lt;/h3&gt;
+&lt;/div&gt;</code></pre>
+     <div class="terms" style="grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px">
+      <div><h4>Satu kelas, satu urusan</h4><p><code>p-4</code> hanya padding, <code>rounded-lg</code> hanya sudut. Tidak perlu memikirkan nama kelas.</p></div>
+      <div><h4>Skala yang konsisten</h4><p>Ukuran dan warna diambil dari skala yang sama, jadi tampilan seragam tanpa angka acak.</p></div>
+      <div><h4>Hanya yang dipakai</h4><p>Tailwind memindai file sumber dan hanya menghasilkan CSS untuk kelas yang benar-benar ditulis.</p></div>
+      <div><h4>Kekurangannya</h4><p>className bisa panjang. Jika berulang, jadikan komponen React, bukan kelas CSS baru.</p></div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Memasang Tailwind v4 di proyek Vite</h3>
+   <div class="two" style="margin-top:12px">
+    <pre><code>// 1. terminal
+npm install tailwindcss @tailwindcss/vite
+
+// 2. vite.config.js
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+
+/* 3. src/index.css */
+@import "tailwindcss";</code></pre>
+    <div>
+     <p style="margin-top:0">Tiga langkah itu cukup: pastikan <code>index.css</code> diimpor di <code>main.jsx</code>, jalankan <code>npm run dev</code>, lalu kelas Tailwind langsung bisa dipakai.</p>
+     <p class="note">Tutorial lama memakai Tailwind v3: <code>npx tailwindcss init</code>, file <code>tailwind.config.js</code> berisi <code>content</code>, dan tiga baris <code>@tailwind base; @tailwind components; @tailwind utilities;</code>. Di v4 semua itu digantikan satu baris <code>@import</code>. Warna atau font tambahan ditulis di CSS dengan <code>@theme</code>.</p>
+     <pre><code>@import "tailwindcss";
+@theme {
+  --color-merah-its: #c2255c;
+}
+/* sekarang bisa: bg-merah-its, text-merah-its */</code></pre>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Kelas yang paling sering dipakai</h3>
+   <p>Angka spasi berkelipatan 0,25rem: <code>p-1</code> = 4px, <code>p-4</code> = 16px, <code>p-8</code> = 32px. Warna bernama dengan tingkat 50 sampai 950: makin besar makin gelap.</p>
+   <div class="scroll" style="margin-top:14px"><table class="tbl">
+    <thead><tr><th>Kelompok</th><th>Contoh kelas</th><th>CSS yang dihasilkan</th></tr></thead>
+    <tbody>
+     <tr><td>Jarak</td><td class="mono">p-4, px-6, mt-2, gap-4</td><td class="mono">padding: 1rem; padding-inline: 1.5rem; margin-top: .5rem; gap: 1rem</td></tr>
+     <tr><td>Ukuran</td><td class="mono">w-full, max-w-md, h-40</td><td class="mono">width: 100%; max-width: 28rem; height: 10rem</td></tr>
+     <tr><td>Teks</td><td class="mono">text-sm, text-xl, font-bold, text-center</td><td class="mono">font-size: .875rem; font-size: 1.25rem; font-weight: 700; text-align: center</td></tr>
+     <tr><td>Warna</td><td class="mono">bg-sky-500, text-slate-700, border-red-300</td><td class="mono">background-color, color, border-color dari palet</td></tr>
+     <tr><td>Tata letak</td><td class="mono">flex, items-center, justify-between, grid, grid-cols-3</td><td class="mono">display: flex; align-items: center; …; grid-template-columns: repeat(3, …)</td></tr>
+     <tr><td>Hiasan</td><td class="mono">rounded-lg, shadow-md, border, opacity-50</td><td class="mono">border-radius: .5rem; box-shadow: …; border-width: 1px; opacity: .5</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: susun kartu produk dengan kelas</h3>
+   <p>Pilih kelas di tiap kelompok. Geser lebar layar untuk melihat kelas berawalan <code>md:</code> mulai berlaku saat lebar mencapai 768px.</p>
+   <div class="twc" id="twChips" style="margin-top:14px"></div>
+   <div class="twlebar"><label for="twW" style="margin:0">Lebar layar</label><input type="range" id="twW" min="320" max="1100" step="10" value="420"><span class="mono" id="twWv"></span><div class="bp" id="twBp"></div></div>
+   <div class="twframe"><div id="twOut"></div></div>
+   <div class="two" style="margin-top:14px">
+    <pre class="twcss" id="twJsx"><code></code></pre>
+    <pre class="twcss" id="twCss"><code></code></pre>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Responsif, hover, dan jebakan kelas dinamis</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0">Tailwind <b>mobile-first</b>: kelas tanpa awalan berlaku di semua ukuran, sedangkan awalan breakpoint berlaku <b>mulai</b> lebar itu ke atas.</p>
+     <div class="scroll"><table class="tbl">
+      <thead><tr><th>Awalan</th><th>Berlaku mulai</th></tr></thead>
+      <tbody>
+       <tr><td class="mono">sm:</td><td>640px</td></tr>
+       <tr><td class="mono">md:</td><td>768px</td></tr>
+       <tr><td class="mono">lg:</td><td>1024px</td></tr>
+       <tr><td class="mono">xl:</td><td>1280px</td></tr>
+      </tbody>
+     </table></div>
+     <p>Awalan keadaan bekerja dengan cara sama: <code>hover:bg-sky-700</code>, <code>focus:ring-2</code>, <code>disabled:opacity-50</code>. Awalan bisa digabung: <code>md:hover:underline</code>.</p>
+    </div>
+    <div>
+     <pre><code>// SALAH: Tailwind membaca file sebagai teks,
+// kelas "bg-red-500" tidak pernah tertulis utuh
+&lt;span className={`bg-${warna}-500`}&gt;
+
+// BENAR: tulis nama kelas lengkap
+const WARNA = {
+  aktif: 'bg-green-500',
+  batal: 'bg-red-500',
+};
+&lt;span className={WARNA[status]}&gt;
+
+// menggabungkan kelas berdasarkan kondisi
+&lt;button className={`px-4 py-2 rounded ${
+  aktif ? 'bg-sky-600 text-white' : 'bg-slate-200'
+}`}&gt;</code></pre>
+    </div>
+   </div>
+   <h4 style="margin-top:22px">Latihan: apa yang terjadi?</h4>
+   <div class="quiz" id="twq"></div>
+  </div>
+
+  <div class="stop end">
+   <h3>Kuis Modul 6</h3>
+   <div class="quiz" id="quiz-tailwind"></div>
+   <div class="row"><span class="score" id="score-tailwind"></span><button class="btn" data-reset="tailwind">Ulangi kuis</button></div>
+  </div>
+ </div></div>
+</section>
+
 <section class="finale" id="tugas"><div class="wrap">
  <h2>Semua jalur bertemu</h2>
- <p>Request berangkat dari React, melewati Express dan Prisma, sampai ke PostgreSQL, lalu kembali sebagai JSON yang ditampilkan React.</p>
- <div class="line" style="padding-top:0;margin-top:30px">
-  <div class="st" style="--c:var(--cy)"><i class="dot"></i><b>User</b><span>Klik tombol</span></div>
-  <div class="st" style="--c:var(--cy)"><i class="dot"></i><b>React</b><span>fetch ke API</span></div>
+ <p>Router memilih halaman, event memicu fetch, request melewati Express dan Prisma sampai ke PostgreSQL, lalu JSON yang kembali disimpan ke state dan React menampilkannya dengan gaya dari Tailwind.</p>
+ <div class="line nine" style="padding-top:0;margin-top:30px">
+  <div class="st" style="--c:var(--mg)"><i class="dot"></i><b>Router</b><span>URL pilih halaman</span></div>
+  <div class="st" style="--c:var(--vi)"><i class="dot"></i><b>Event</b><span>Klik, onSubmit</span></div>
+  <div class="st" style="--c:var(--vi)"><i class="dot"></i><b>fetch</b><span>Request JSON</span></div>
   <div class="st" style="--c:var(--or)"><i class="dot"></i><b>Middleware</b><span>Cek request</span></div>
   <div class="st" style="--c:var(--or)"><i class="dot"></i><b>Routes</b><span>Pilih controller</span></div>
   <div class="st" style="--c:var(--or)"><i class="dot"></i><b>Controller</b><span>Olah request</span></div>
   <div class="st" style="--c:var(--bl)"><i class="dot"></i><b>Prisma</b><span>Query bertipe</span></div>
   <div class="st" style="--c:var(--bl)"><i class="dot"></i><b>PostgreSQL</b><span>Simpan data</span></div>
+  <div class="st" style="--c:var(--vi)"><i class="dot"></i><b>setState</b><span>React render ulang</span></div>
  </div>
  <h3 style="margin-top:clamp(36px,5vw,60px);color:#fff">Tugas</h3>
  <div class="terms">
   <div><h4>Minggu 9</h4><p>Proyek bertema bebas: Express sebagai back-end, HTML/CSS/JS sebagai front-end. Wajib ada GET untuk menampilkan semua data, POST lewat form, PUT lewat fitur Edit, dan DELETE lewat tombol Hapus. Kumpulkan ZIP tanpa <code>node_modules</code> dan <code>dist</code>, plus screenshot.</p></div>
   <div><h4>Minggu 10</h4><p>Lanjutkan proyek sebelumnya dengan Prisma dan Neon Postgres, lalu demokan. Kumpulkan link repository GitHub dan laporan evidence: screenshot skenario serta kondisi database sebelum dan sesudah.</p></div>
+  <div><h4>Latihan gabungan, Minggu 11 sampai 14</h4><p>Ganti front-end HTML/CSS/JS proyek Minggu 10 dengan React + Vite: halaman daftar dan detail lewat React Router, data dari Express lewat fetch lengkap dengan loading dan error, form tambah dan edit, serta tampilan dengan Tailwind yang rapi di ponsel. Latihan ini disusun untuk modul, bukan dari slide.</p></div>
   <div><h4>Praktik React</h4><p>Ikuti tutorial papan tugas dari materi: <a href="https://tutorial-react-papan-tugas-its.gagatsatya.chatgpt.site/">tutorial-react-papan-tugas-its</a>.</p></div>
  </div>
 </div></section>
 
-<footer><div class="wrap muted">Disusun dari slide Pemrograman Web: ExpressJS (Minggu 9), PostgreSQL &amp; Prisma (Minggu 10), dan React JS. Progres kuis tersimpan di browser ini.</div></footer>
+<!-- ============ PROYEK AKHIR: Catatan Tugas (kode di proyek-catatan-tugas/, logika di js/proyek.js) ============ -->
+<section id="proyek">
+ <div class="mhead"><div class="wrap">
+  <div class="big">C</div>
+  <div>
+   <p class="wk">Proyek akhir, semua modul</p>
+   <h2>Catatan Tugas: satu aplikasi, semua materi</h2>
+   <p>Aplikasi to-do list dengan catatan harian di tiap tugas. Backend memakai Express, Prisma, dan PostgreSQL; frontend memakai React, React Router, dan Tailwind, lalu keduanya disambung dengan fetch. Semua kodenya lengkap dan bisa dijalankan. Klik baris yang berwarna untuk membaca penjelasannya.</p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+
+  <div class="stop">
+   <h3>Apa yang dibangun</h3>
+   <div class="two" style="margin-top:14px">
+    <div>
+     <p style="margin-top:0">Setiap fitur sengaja dipilih agar memakai materi tertentu. Tabel ini adalah peta untuk membaca kodenya.</p>
+     <div class="scroll"><table class="tbl pj-fitur">
+      <thead><tr><th>Fitur</th><th>Materi yang dipakai</th></tr></thead>
+      <tbody>
+       <tr><td>Daftar tugas dengan filter Belum selesai / Selesai</td><td><span class="rd n">N</span><span class="rd a">A</span><span class="rd e">E</span><span class="rd p">P</span> filter disimpan di URL <code>?status=</code>, efek memuat ulang, <code>req.query</code>, <code>where</code></td></tr>
+       <tr><td>Tambah tugas dengan kategori</td><td><span class="rd a">A</span><span class="rd e">E</span><span class="rd p">P</span> controlled input, fetch POST, middleware validasi, <code>create</code> dengan relasi <code>connectOrCreate</code></td></tr>
+       <tr><td>Centang selesai</td><td><span class="rd r">R</span><span class="rd a">A</span><span class="rd t">T</span> props berisi fungsi, PUT, kelas <code>line-through</code> bersyarat</td></tr>
+       <tr><td>Halaman detail dan catatan harian</td><td><span class="rd n">N</span><span class="rd p">P</span><span class="rd e">E</span> <code>/tugas/:id</code>, <code>findUnique</code>, balasan 404</td></tr>
+       <tr><td>Hapus tugas</td><td><span class="rd e">E</span><span class="rd p">P</span><span class="rd n">N</span> DELETE, kode error P2025, <code>useNavigate</code></td></tr>
+       <tr><td>Rapi di ponsel dan laptop</td><td><span class="rd t">T</span> mobile-first <code>md:</code>, warna sendiri lewat <code>@theme</code></td></tr>
+       <tr><td>Pesan jelas saat server mati</td><td><span class="rd a">A</span><span class="rd e">E</span> <code>catch</code> di fetch, state error, error handler Express</td></tr>
+      </tbody>
+     </table></div>
+    </div>
+    <div>
+     <div class="pj-mock" aria-label="Contoh tampilan aplikasi">
+      <div class="pj-mock-head"><b>Catatan Tugas</b><span><i class="on">Tugas</i><i>Tentang</i></span></div>
+      <div class="pj-mock-form"><span>Tugas baru, misalnya: laporan Prisma</span><span>Kategori</span><b>Tambah</b></div>
+      <div class="pj-mock-bar"><span><i class="on">Semua</i><i>Belum selesai</i><i>Selesai</i></span><small>2 belum selesai</small></div>
+      <ul>
+       <li><i></i><span>Kerjakan laporan Prisma</span><em class="k1">Kuliah</em><small>Hapus</small></li>
+       <li><i></i><span>Latihan React Router</span><em class="k2">Latihan</em><small>Hapus</small></li>
+       <li class="done"><i></i><span>Install Node.js dan Vite</span><small>Hapus</small></li>
+      </ul>
+     </div>
+     <p class="muted" style="margin-top:8px">Tampilan halaman utama aplikasi setelah dijalankan.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Struktur folder dan cara menjalankan</h3>
+   <div class="two" style="margin-top:14px">
+    <pre><code>catatan-tugas/
+├── backend/                 port 3000
+│   ├── prisma/schema.prisma model Tugas + Kategori
+│   ├── .env                 DATABASE_URL (rahasia)
+│   └── src/
+│       ├── index.ts         app.listen
+│       ├── app.ts           middleware + router
+│       ├── lib/             prisma, tangkap
+│       ├── middleware/      logger, validasi
+│       ├── routes/          tugas.ts
+│       └── controllers/     tugasController.ts
+└── frontend/                port 5173
+    ├── vite.config.js       plugin React + Tailwind
+    └── src/
+        ├── main.jsx         BrowserRouter
+        ├── App.jsx          daftar route
+        ├── api.js           semua fetch
+        ├── components/      Layout, FormTugas, TugasItem
+        └── pages/           DaftarTugas, DetailTugas, …</code></pre>
+    <div>
+     <ol class="pj-langkah">
+      <li><b>Backend</b><pre><code>cd backend
+npm install
+cp .env.example .env    # isi DATABASE_URL
+npx prisma migrate dev --name init
+npm run dev</code></pre></li>
+      <li><b>Frontend, di terminal kedua</b><pre><code>cd frontend
+npm install
+npm run dev</code></pre></li>
+      <li><b>Buka</b> <code>http://localhost:5173</code>. Cek backend sendiri di <code>http://localhost:3000/api/halo</code>.</li>
+     </ol>
+     <div class="row" style="margin-top:14px"><button class="btn go" id="pjZip">Unduh proyek (.zip)</button><span class="muted" id="pjZipInfo"></span></div>
+     <p class="note">Di Windows, ganti <code>cp</code> dengan <code>copy</code>. Butuh Node.js 20 ke atas dan database PostgreSQL, misalnya Neon.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Jelajahi kodenya</h3>
+   <p>Pilih file di kiri. Baris berwarna punya penjelasan; warnanya menunjukkan modul asal materinya. Pilih satu modul untuk melihat di mana saja materinya dipakai.</p>
+   <div class="kondisi" id="pjFilter" role="group" aria-label="Saring penjelasan per modul"></div>
+   <div class="pj" style="margin-top:14px">
+    <nav class="pj-tree" id="pjTree" aria-label="File proyek"></nav>
+    <div class="pj-main">
+     <div class="pj-bar"><span class="mono" id="pjPath"></span><button class="btn" id="pjSalin">Salin file</button></div>
+     <pre class="pj-code" id="pjCode"></pre>
+     <div class="pj-ket" id="pjKet" aria-live="polite"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Ikuti satu aksi dari klik sampai database</h3>
+   <p>Pilih skenario, lalu tekan Berikutnya. Setiap langkah menunjuk baris kode yang sedang bekerja, berpindah antara frontend dan backend.</p>
+   <div class="kondisi" id="skPilih" role="group" aria-label="Skenario"></div>
+   <div class="sk" style="margin-top:14px">
+    <ol class="sk-steps" id="skSteps"></ol>
+    <div class="pj-main">
+     <div class="pj-bar"><span class="mono" id="skPath"></span><span class="pill" id="skNo"></span></div>
+     <pre class="pj-code sk-code" id="skCode"></pre>
+     <div class="pj-ket" id="skTx" aria-live="polite"></div>
+     <div class="row" style="margin-top:10px"><button class="btn" id="skPrev">Sebelumnya</button><button class="btn go" id="skNext">Berikutnya</button></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Tantangan: kembangkan sendiri</h3>
+   <p>Setelah aplikasinya berjalan, coba tambahkan fitur berikut. Setiap tantangan menyebut file yang perlu diubah.</p>
+   <div class="pj-tantangan" id="pjTantangan"></div>
+  </div>
+
+  <div class="stop end">
+   <h3>Kuis proyek</h3>
+   <div class="quiz" id="quiz-proyek"></div>
+   <div class="row"><span class="score" id="score-proyek"></span><button class="btn" data-reset="proyek">Ulangi kuis</button></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ UJIAN AKHIR: soal kode tingkat lanjut (isi soal di js/ujian.js) ============ -->
+<section id="ujian">
+ <div class="mhead"><div class="wrap">
+  <div class="big">U</div>
+  <div>
+   <p class="wk">Ujian akhir, semua modul</p>
+   <h2>Ujian teknis: baca kodenya, tebak hasilnya</h2>
+   <p>Setiap putaran berisi 20 soal yang diambil acak dari bank 240 soal (4 dari tiap bagian), dan urutan pilihannya juga diacak. Soal-soalnya jauh lebih sulit daripada kuis tiap modul: hampir semuanya potongan kode dengan jebakan yang sering muncul saat praktik. Soal yang belum pernah keluar selalu didahulukan.</p>
+   <p class="ujian-asumsi">Asumsi versi: Express 4, Prisma 5 ke atas, React 18 ke atas dengan Vite, React Router 7 (sama dengan 6 untuk soal ini), Tailwind CSS 4.</p>
+   <p class="ujian-asumsi" id="ujianInfo"></p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+  <div class="stop">
+   <h3>Bagian A: Express</h3>
+   <div class="quiz ujian" id="ujian-express"></div>
+  </div>
+  <div class="stop">
+   <h3>Bagian B: Prisma &amp; PostgreSQL</h3>
+   <p>Soal yang tidak menyertakan schema sendiri memakai schema bersama ini.</p>
+   <pre><code>model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  role      String   @default("user")
+  createdAt DateTime @default(now())
+  posts     Post[]
+  profile   Profile?
+}
+
+model Profile {
+  id     Int     @id @default(autoincrement())
+  bio    String?
+  user   User    @relation(fields: [userId], references: [id])
+  userId Int     @unique
+}
+
+model Post {
+  id        Int     @id @default(autoincrement())
+  title     String
+  published Boolean @default(false)
+  views     Int     @default(0)
+  author    User    @relation(fields: [authorId], references: [id])
+  authorId  Int
+  tags      Tag[]
+}
+
+model Tag {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  posts Post[]
+}
+
+model Account {
+  id    Int @id
+  saldo Int
+}</code></pre>
+   <div class="quiz ujian" id="ujian-prisma"></div>
+  </div>
+  <div class="stop">
+   <h3>Bagian C: React dan integrasi API</h3>
+   <div class="quiz ujian" id="ujian-react"></div>
+  </div>
+  <div class="stop">
+   <h3>Bagian D: React Router</h3>
+   <div class="quiz ujian" id="ujian-router"></div>
+  </div>
+  <div class="stop">
+   <h3>Bagian E: Tailwind CSS</h3>
+   <div class="quiz ujian" id="ujian-tailwind"></div>
+  </div>
+  <div class="stop end">
+   <h3>Hasil ujian</h3>
+   <div id="ujianHasil"></div>
+   <div class="row ujian-aksi"><span class="muted" id="ujianProgres"></span><button class="btn go" id="ujianCek">Periksa jawaban</button><button class="btn go" id="ujianUlang" hidden>Kerjakan 20 soal baru</button></div>
+  </div>
+ </div></div>
+</section>
+
+<footer><div class="wrap muted">Modul 1 sampai 3 disusun dari slide Pemrograman Web: ExpressJS (Minggu 9), PostgreSQL &amp; Prisma (Minggu 10), dan React JS. Modul 4 sampai 6 (Integrasi API, React Router, Tailwind CSS) ditulis khusus untuk modul ini mengikuti peta materi minggu 9 sampai 14. Progres kuis tersimpan di browser ini.</div></footer>
 
 <script src="js/utils.js"></script>
 <script src="js/simulator.js"></script>
 <script src="js/modul-express.js"></script>
 <script src="js/modul-prisma.js"></script>
 <script src="js/modul-react.js"></script>
+<script src="js/modul-api.js"></script>
+<script src="js/modul-router.js"></script>
+<script src="js/modul-tailwind.js"></script>
+<script src="js/proyek-kode.js"></script>
+<script src="js/proyek.js"></script>
 <script src="js/kuis.js"></script>
 <script src="js/istilah.js"></script>
+<script src="js/soal-express.js"></script>
+<script src="js/soal-prisma.js"></script>
+<script src="js/soal-react.js"></script>
+<script src="js/soal-router.js"></script>
+<script src="js/soal-tailwind.js"></script>
+<script src="js/ujian.js"></script>
 <script src="js/bunga.js"></script>
 <script src="js/tema.js"></script>
 </body>

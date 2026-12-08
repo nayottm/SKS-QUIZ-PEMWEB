@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* warna sendiri: tersedia sebagai bg-merek, text-merek, ring-merek, dst. */
+@theme {
+  --color-merek: #6741d9;
+}
