@@ -4,14 +4,16 @@
 
 /* ---------- react playground ---------- */
 const R={berita:[{judul:'Mahasiswa TI juara lomba web nasional',label:'Prestasi'},{judul:'Jadwal UAS semester gasal dirilis',label:'Akademik'},{judul:'Workshop React untuk mahasiswa baru',label:'Acara'}],cari:'',v:'kartu',lb:true};
-const hues=['#0a95b4','#e8590c','#2450d8','#1a8f4e','#b8336a'];
+// warna gambar kartu: mengikuti tema (Default / Cute)
+const huesDefault=['#0a95b4','#e8590c','#2450d8','#1a8f4e','#b8336a'],huesCute=['#ff6fa5','#b07fe8','#ff8f6b','#ec4f92','#f2a93b'];
+const hues=()=>document.documentElement.classList.contains('cute')?huesCute:huesDefault;
 function renderEd(){
  $('#edList').innerHTML=R.berita.map((b,i)=>`<div class="ed"><input data-i="${i}" data-f="judul" value="${esc(b.judul)}" aria-label="Judul berita ${i+1}"><input data-i="${i}" data-f="label" value="${esc(b.label)}" aria-label="Label berita ${i+1}"><button data-del="${i}" aria-label="Hapus berita ${i+1}">✕</button></div>`).join('')||'<p class="muted">Belum ada berita. Tekan Tambah berita.</p>';
 }
 function renderNews(){
  const q=R.cari.toLowerCase(),hasil=R.berita.filter(b=>b.judul.toLowerCase().includes(q));
  const n=$('#news');n.className='news'+(R.v==='baris'?' baris':'');
- n.innerHTML=hasil.length?hasil.map(b=>{const i=R.berita.indexOf(b);return `<article class="kartu"><div class="gb" style="background:${hues[i%hues.length]}">${esc((b.judul.trim()[0]||'?').toUpperCase())}</div><div class="tx"><h4>${esc(b.judul)}</h4>${R.lb?`<span class="lb">${esc(b.label)}</span>`:''}</div></article>`}).join(''):'<p class="muted">Tidak ada berita yang cocok. Kosongkan kolom pencarian untuk melihat semuanya.</p>';
+ n.innerHTML=hasil.length?hasil.map(b=>{const i=R.berita.indexOf(b);return `<article class="kartu"><div class="gb" style="background:${hues()[i%hues().length]}">${esc((b.judul.trim()[0]||'?').toUpperCase())}</div><div class="tx"><h4>${esc(b.judul)}</h4>${R.lb?`<span class="lb">${esc(b.label)}</span>`:''}</div></article>`}).join(''):'<p class="muted">Tidak ada berita yang cocok. Kosongkan kolom pencarian untuk melihat semuanya.</p>';
  $('#cnt').textContent=`<BeritaCard /> × ${hasil.length}`;
  $('#jsx').innerHTML='<code>'+esc(`function BeritaCard({ judul, label }) {
   return (

@@ -1,0 +1,126 @@
+/* =========================================================
+   cute.css — tema "Cute": kebun bunga pink musim gugur.
+   Semua aturan diawali .cute, jadi hanya aktif saat tombol "Cute" dipilih
+   (tema.js menambahkan class "cute" ke <html>). Tanpa class itu, tampilan Default.
+   ========================================================= */
+
+/* ---------- warna ---------- */
+:root.cute{
+ --bg:#fff6f9;      /* latar: blush */
+ --ink:#5a2440;     /* teks: plum */
+ --mut:#93607a;     /* teks sekunder */
+ --rule:#f7cfe0;    /* garis & border */
+ --soft:#ffe6ef;    /* latar lembut */
+ --or:#ff8f6b;      /* jalur Express: peach */
+ --bl:#ec4f92;      /* jalur Prisma: rose pink */
+ --cy:#b07fe8;      /* jalur React: lavender */
+ --ok:#2f9e79;
+ --err:#d8344f;
+ --board:#5a2440;   /* papan response & kode: plum */
+ --pink:#ff6fa5;
+ --pink2:#ffb3cf;
+}
+
+/* ---------- huruf ---------- */
+.cute body{font-family:Nunito,"Segoe UI",system-ui,sans-serif;font-size:17px;background:
+ radial-gradient(1200px 600px at 100% 0,#ffe0ec 0,transparent 60%),
+ radial-gradient(900px 500px at 0 30%,#fff0dc 0,transparent 60%),
+ var(--bg)}
+.cute :is(h1,h2,h3,h4,.st b,.rd,.mhead .big,.btn,.chip,.seg button,.pill,nav.top-nav a,.score){font-family:Fredoka,Nunito,sans-serif}
+.cute :is(h1,h2,h3,h4){font-weight:600;letter-spacing:-.01em}
+.cute h1{letter-spacing:-.02em;line-height:1.02;color:#d63c7c}
+.cute code{background:#ffe1ec;color:#8a2a57}
+.cute pre code{background:none;color:inherit}
+.cute pre{border-radius:18px}
+
+/* ---------- tombol & kontrol ---------- */
+.cute .btn{border-color:var(--pink);color:var(--ink);font-weight:600}
+.cute .btn:hover{background:#ffe1ec}
+.cute .btn.go{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 0 #e2558c}
+.cute .btn.go:active{transform:translateY(2px);box-shadow:0 2px 0 #e2558c}
+.cute .chip{border-color:var(--rule)}
+.cute .chip:hover{border-color:var(--pink)}
+.cute .chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.cute .seg{border-color:var(--pink)}
+.cute .seg button.on{background:var(--pink);color:#fff}
+.cute :is(input,select,textarea){border-color:var(--rule);border-radius:14px;background:#fff}
+.cute :is(input,select,textarea):hover{border-color:var(--pink2)}
+.cute :is(button,input,select,textarea,a):focus-visible{outline-color:var(--pink)}
+.cute .check input{accent-color:var(--pink)}
+
+/* ---------- header & jalur ---------- */
+.cute .rd.e{background:#ff8f6b}.cute .rd.p{background:#ec4f92}.cute .rd.r{background:#b07fe8}
+.cute .brand{color:var(--pink)}
+.cute .st .dot{border-width:6px}
+.cute .train{background:var(--pink);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;box-shadow:0 4px 12px rgba(236,79,146,.35)}
+.cute .train::after{border-top-color:var(--pink)}
+.cute .train::before{content:"✿ "}
+.cute .console{border-color:var(--pink2);border-radius:22px;background:#fff}
+.cute .board{border-radius:22px;background:linear-gradient(160deg,#6b2a4d,#4e1f39)}
+.cute .studio{border-top-color:var(--pink2)}
+.cute .pill{background:#8a4f6c}
+.cute .pill.s2{background:#2f9e79}.cute .pill.s4{background:#d8344f}
+
+/* ---------- navigasi ---------- */
+.cute nav.top-nav{background:rgba(255,246,249,.9);border-bottom:2px solid var(--pink2)}
+.cute nav.top-nav a:hover{background:#ffe1ec}
+
+/* ---------- pita modul ---------- */
+.cute #express{--lc:#ff8f6b;--lb:#ffb39a;--lt:#5a2440}
+.cute #prisma{--lc:#ec4f92;--lb:#ff7fb0;--lt:#ffffff}
+.cute #react{--lc:#b07fe8;--lb:#c9a2f2;--lt:#3f1f5c}
+.cute .mhead{position:relative;overflow:hidden;border-radius:0 0 44px 44px}
+.cute .mhead .wrap{position:relative;z-index:1}
+.cute .mhead .big{box-shadow:0 6px 0 rgba(0,0,0,.08)}
+.cute .mhead code{background:rgba(255,255,255,.35);color:inherit}
+.cute .route::before{background:repeating-linear-gradient(180deg,var(--lc) 0 14px,transparent 14px 22px);width:5px}
+/* penanda subbab jadi bunga kecil */
+.cute .stop::before{border:0;width:38px;height:38px;left:-55px;top:-6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ff8fb8' stroke='%23fff' stroke-width='4'%3E%3Ccircle cx='50' cy='24' r='21'/%3E%3Ccircle cx='75' cy='42' r='21'/%3E%3Ccircle cx='66' cy='72' r='21'/%3E%3Ccircle cx='34' cy='72' r='21'/%3E%3Ccircle cx='25' cy='42' r='21'/%3E%3C/g%3E%3Ccircle cx='50' cy='52' r='15' fill='%23ffd166'/%3E%3C/svg%3E") center/contain no-repeat}
+.cute .stop.end::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23ec4f92' stroke='%23fff' stroke-width='4'%3E%3Ccircle cx='50' cy='24' r='21'/%3E%3Ccircle cx='75' cy='42' r='21'/%3E%3Ccircle cx='66' cy='72' r='21'/%3E%3Ccircle cx='34' cy='72' r='21'/%3E%3Ccircle cx='25' cy='42' r='21'/%3E%3C/g%3E%3Ccircle cx='50' cy='52' r='15' fill='%23ffd166'/%3E%3C/svg%3E")}
+@media(max-width:600px){.cute .stop::before{width:30px;height:30px;left:-42px;top:-3px}}
+.cute .explain{border-radius:22px;background:#fff;border-color:var(--pink2)}
+.cute .terms>div{border-top-color:var(--pink2)}
+.cute .note{border-left-color:var(--pink)}
+.cute .tok{background:#ffd0e1}.cute .tok:hover{background:#ffb3cf}.cute .tok.on{background:var(--pink)}
+
+/* ---------- kartu berita, kuis ---------- */
+.cute .kartu{border-color:var(--rule);border-radius:20px;background:#fff}
+.cute .kartu .lb{background:#ffe1ec;color:#a33a6c}
+.cute .order button{border-radius:16px;background:#fff}
+.cute .q{border-top-color:var(--pink2)}
+.cute .q .opts button{border-radius:18px;background:#fff}
+.cute .q .opts button i{background:#ffe1ec;color:#a33a6c}
+.cute .q .opts button:hover:not(:disabled){border-color:var(--pink)}
+.cute .q .opts button.right{background:var(--ok)}.cute .q .opts button.wrong{background:var(--err)}
+.cute .sitem pre{border-radius:16px}
+
+/* ---------- kamus ---------- */
+.cute .edge-tab{background:var(--pink);border-color:var(--pink);color:#fff;font-family:Fredoka,sans-serif;font-weight:600;border-radius:18px 0 0 18px;box-shadow:-4px 4px 16px rgba(236,79,146,.3)}
+.cute .edge-isi{border-left-color:var(--pink2);border-radius:24px 0 0 24px;background:#fffafc}
+.cute .edge-x{border-color:var(--pink2)}
+.cute #kamus{border-top-color:var(--pink2)}
+.cute .kitem{border-radius:18px;background:#ffeef4}
+.cute .kitem.sorot{box-shadow:0 0 0 3px var(--pink)}
+.cute .ist{border-bottom-color:var(--pink)}
+.cute .ist:hover,.cute .ist:focus{background:#ffd6e5}
+.cute #tip{background:#5a2440;border-radius:18px}
+
+/* ---------- penutup ---------- */
+.cute .finale{background:linear-gradient(170deg,#6b2a4d,#4e1f39)}
+.cute .finale .st .dot{background:#5a2440}
+
+/* ---------- bunga hiasan (dibuat oleh bunga.js) ---------- */
+.deco{position:absolute;pointer-events:none;z-index:0}
+.deco svg{display:block;width:100%;height:100%}
+.deco.spin svg{animation:putar 14s linear infinite}
+.deco.bob{animation:goyang 4.5s ease-in-out infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+@keyframes goyang{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.cute :is(.hero,.line,.sim,.studio,.brand){position:relative;z-index:1}
+html:not(.cute) .deco{display:none}
+
+/* ---------- kelopak & daun berguguran ---------- */
+/* z-index -1: kelopak hanya tampak di latar, selalu di belakang teks, tombol, dan panel */
+#gugur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;filter:blur(1.6px)} /* ubah angka blur di sini */
+
+@media(prefers-reduced-motion:reduce){.deco svg,.deco.bob{animation:none}}

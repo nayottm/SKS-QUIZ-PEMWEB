@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modul Pemrograman Web</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cute.css">
+<!-- pasang tema tersimpan sebelum halaman tampil, supaya tidak berkedip -->
+<script>try{if(localStorage.getItem('pemweb-tema')==='cute')document.documentElement.classList.add('cute')}catch(e){}</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
- <div class="brand"><span class="rd e">E</span><span class="rd p">P</span><span class="rd r">R</span><span>Modul Pemrograman Web</span></div>
+ <div class="toprow">
+  <div class="brand"><span class="rd e">E</span><span class="rd p">P</span><span class="rd r">R</span><span>Modul Pemrograman Web</span></div>
+  <div class="seg tema" id="tema" role="group" aria-label="Tema tampilan"><button data-tema="default" aria-pressed="true" class="on">Default</button><button data-tema="cute" aria-pressed="false">Cute ✿</button></div>
+ </div>
  <div class="hero">
   <h1>Satu request, dari tombol sampai database</h1>
   <div>
@@ -61,13 +67,34 @@
 </div></header>
 
 <nav class="top-nav"><div class="wrap">
+ <a href="#istilah" data-buka-kamus>Kamus istilah</a>
  <a href="#express"><span class="rd e">E</span>Express API<span class="sc" id="nav-express"></span></a>
  <a href="#prisma"><span class="rd p">P</span>Prisma &amp; PostgreSQL<span class="sc" id="nav-prisma"></span></a>
  <a href="#react"><span class="rd r">R</span>React<span class="sc" id="nav-react"></span></a>
  <a href="#tugas">Tugas</a>
 </div></nav>
 
+<!-- ============ KAMUS ISTILAH: panel tepi kanan (seperti Edge Panel) ============
+     Tab menempel di tepi kanan layar; klik untuk membuka/menutup. Isi daftar dibuat js/istilah.js -->
+<aside class="edge" id="istilah" aria-label="Kamus istilah">
+ <button class="edge-tab" id="kamusTab" aria-expanded="false" aria-controls="kamusIsi">Kamus istilah</button>
+ <div class="edge-isi" id="kamusIsi" inert>
+  <div class="edge-head"><h2>Kamus istilah</h2><button class="edge-x" id="kamusTutup" aria-label="Tutup kamus">✕</button></div>
+  <p class="edge-intro">Bayangkan sebuah restoran:</p>
+  <dl class="resto-mini">
+   <div><dt>Pembeli</dt><dd>Client / frontend</dd></div>
+   <div><dt>Pesanan</dt><dd>Request (GET, POST, PUT, DELETE)</dd></div>
+   <div><dt>Dapur</dt><dd>Server / backend (Express)</dd></div>
+   <div><dt>Gudang</dt><dd>Database (PostgreSQL, lewat Prisma)</dd></div>
+   <div><dt>Makanan diantar</dt><dd>Response (status code + JSON)</dd></div>
+  </dl>
+  <label for="cariIstilah" class="sr">Cari istilah</label><input id="cariIstilah" placeholder="Cari istilah, misalnya middleware" autocomplete="off">
+  <div id="kamus"></div>
+ </div>
+</aside>
+
 <!-- ============ MODUL 1 ============ -->
+
 <section id="express">
  <div class="mhead"><div class="wrap">
   <div class="big">E</div>
@@ -422,5 +449,8 @@ export default defineConfig({
 <script src="js/modul-prisma.js"></script>
 <script src="js/modul-react.js"></script>
 <script src="js/kuis.js"></script>
+<script src="js/istilah.js"></script>
+<script src="js/bunga.js"></script>
+<script src="js/tema.js"></script>
 </body>
 </html>

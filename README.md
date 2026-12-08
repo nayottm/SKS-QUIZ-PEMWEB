@@ -10,14 +10,18 @@ ekstensi **Live Server** di VS Code agar halaman otomatis reload saat disimpan).
 modul-pemweb/
 ├── index.html          # seluruh isi & markup halaman (teks materi ada di sini)
 ├── css/
-│   └── style.css       # tampilan; warna utama ada di :root paling atas
+│   ├── style.css       # tampilan Default; warna utama ada di :root paling atas
+│   └── cute.css        # tema Cute (pink + bunga); semua aturan diawali .cute
 └── js/
     ├── utils.js        # fungsi bantu ($, esc, simpan progres ke localStorage)
     ├── simulator.js    # simulator request + animasi kereta di bagian atas
     ├── modul-express.js# latihan "kode ini masuk ke mana?"
     ├── modul-prisma.js # Prisma vs SQL, anatomi model, urutan migration
     ├── modul-react.js  # playground BeritaCard + alur boot React
-    └── kuis.js         # semua soal kuis
+    ├── kuis.js         # semua soal kuis
+    ├── istilah.js      # kamus istilah + tooltip istilah di teks
+    ├── bunga.js        # bunga hiasan + kelopak berguguran (tema Cute)
+    └── tema.js         # tombol Default / Cute di atas (dimuat terakhir)
 ```
 
 ## Peta isi index.html
@@ -30,6 +34,7 @@ modul-pemweb/
 | Modul 2 | `#prisma` | array vs database, ORM, Prisma vs SQL, migration, kuis |
 | Modul 3 | `#react` | komponen, JSX, alur boot, kuis |
 | Penutup | `#tugas` | rangkuman jalur + tugas |
+| Kamus istilah | `aside.edge#istilah` | panel tepi kanan (seperti edge panel), bisa dibuka/tutup |
 
 Tiap modul memakai pola yang sama: `.mhead` (pita warna di atas), lalu `.route`
 berisi beberapa `.stop` (satu stop = satu subbab). Untuk menambah subbab,
@@ -41,6 +46,12 @@ salin satu blok `<div class="stop">…</div>`.
 - **Soal kuis**: `js/kuis.js` → objek `Q`. Format: `[pertanyaan, [pilihan], indeksBenar, penjelasan]`.
 - **Contoh request simulator**: `js/simulator.js` → array `presets`; data awal di `seed()`.
 - **Operasi Prisma vs SQL**: `js/modul-prisma.js` → array `ops`.
+- **Istilah**: `js/istilah.js` → array `ISTILAH`. Istilah baru otomatis muncul di bagian
+  Kamus dan diberi garis titik-titik (tooltip) di kemunculan pertamanya tiap subbab.
+- **Panel kamus**: tampilannya di `css/style.css` (bagian `.edge`, versi pink di `css/cute.css`);
+  buka/tutupnya di `js/istilah.js` → `setKamus()`. Panel menempel di kanan layar,
+  dibuka lewat tab "Kamus istilah", ditutup dengan tab itu, tombol ✕, Esc, atau klik di luar panel.
+  Klik istilah bergaris titik membuka panel langsung di istilah tersebut.
 
 ## Catatan
 

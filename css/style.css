@@ -212,6 +212,45 @@ ol.chosen li{padding:3px 0;font-weight:600}
 .finale code{background:rgba(255,255,255,.12)}
 footer{padding-block:28px}
 
+/* ---------- tombol tema (Default / Cute) ---------- */
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.tema button{font-size:14px;min-height:36px;padding:4px 14px}
+
+/* ---------- kamus istilah ---------- */
+/* panel tepi kanan: tertutup = digeser keluar layar, hanya tab yang terlihat */
+.edge{position:fixed;top:0;right:0;bottom:0;width:min(400px,88vw);z-index:30;transform:translateX(100%);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+.edge.open{transform:none}
+.edge-tab{position:absolute;left:-32px;top:38%;width:32px;min-height:132px;padding:12px 0;border:2px solid var(--ink);border-right:0;border-radius:14px 0 0 14px;background:var(--ink);color:var(--bg);font:800 14px Overpass,sans-serif;writing-mode:vertical-rl;letter-spacing:.02em;box-shadow:-4px 4px 16px rgba(20,24,31,.18);opacity:.92}
+.edge-tab:hover,.edge.open .edge-tab{opacity:1}
+.edge-isi{height:100%;display:flex;flex-direction:column;background:var(--bg);border-left:2px solid var(--ink);box-shadow:-16px 0 40px rgba(20,24,31,.16);padding:18px 18px 0}
+.edge-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.edge-head h2{font-size:28px}
+.edge-x{width:44px;height:44px;border-radius:50%;border:2px solid var(--rule);background:var(--bg);font-size:18px}
+.edge-x:hover{border-color:var(--ink)}
+.edge-intro{font-size:15px;color:var(--mut);margin-top:8px}
+.resto-mini{margin:6px 0 12px;display:grid;gap:2px;font-size:14.5px}
+.resto-mini div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}
+.resto-mini dt{font-weight:800}.resto-mini dd{margin:0;color:var(--mut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#kamus{flex:1;overflow-y:auto;overscroll-behavior:contain;margin:12px -18px 0;padding:0 18px 28px;border-top:1px solid var(--rule)}
+.kgroup{margin-top:18px}
+.kgroup h3{font-size:19px}
+.klist{display:grid;gap:10px;margin-top:10px}
+.kitem{background:var(--soft);border-radius:12px;padding:12px 14px;scroll-margin-top:12px;transition:box-shadow .3s}
+.kitem h4{font-size:17px}
+.kitem p{font-size:15px;margin-top:4px}
+.kitem p.ib{color:var(--mut);font-size:14px}
+.kitem.sorot{box-shadow:0 0 0 3px var(--bl)}
+@media(max-width:600px){.edge-tab{left:-26px;width:26px;min-height:112px;font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.edge{transition:none}}
+/* istilah di dalam teks: garis titik-titik, arti muncul di tooltip */
+.ist{border-bottom:2px dotted currentColor;cursor:help;border-radius:2px}
+.ist:hover,.ist:focus{background:color-mix(in srgb,var(--cy) 20%,transparent);outline:none}
+#pipe .st{cursor:help}
+#tip{position:fixed;z-index:50;max-width:min(320px,calc(100vw - 16px));background:var(--ink);color:#fff;padding:12px 14px;border-radius:12px;font-size:14.5px;line-height:1.45;box-shadow:0 8px 28px rgba(20,24,31,.28);pointer-events:none}
+#tip b{display:block;font-size:16px;margin-bottom:3px}
+#tip i{display:block;font-style:normal;color:#b8c2cd;margin-top:6px}
+#tip[hidden]{display:none}
 @media(max-width:900px){.sim,.two,.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){
  .line{grid-template-columns:minmax(0,1fr);padding-top:0}
