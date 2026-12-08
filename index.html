@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modul Pemrograman Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <div class="brand"><span class="rd e">E</span><span class="rd p">P</span><span class="rd r">R</span><span>Modul Pemrograman Web</span></div>
+ <div class="hero">
+  <h1>Satu request, dari tombol sampai database</h1>
+  <div>
+   <p>Materi Express API, Prisma &amp; PostgreSQL, dan React dalam satu peta. Kirim request di bawah dan ikuti perjalanannya.</p>
+   <div class="legend"><span><i style="background:var(--cy)"></i>React</span><span><i style="background:var(--or)"></i>Express</span><span><i style="background:var(--bl)"></i>Prisma &amp; PostgreSQL</span></div>
+  </div>
+ </div>
+
+ <div class="line" id="pipe" aria-label="Jalur request">
+  <div class="train" id="train" aria-hidden="true">GET /products</div>
+  <div class="st" data-s="client" style="--c:var(--cy)"><i class="dot"></i><b>Client</b><span>Browser, React, Postman</span></div>
+  <div class="st" data-s="mw" style="--c:var(--or)"><i class="dot"></i><b>Middleware</b><span>Logger, validasi</span></div>
+  <div class="st" data-s="route" style="--c:var(--or)"><i class="dot"></i><b>Route</b><span>Method + path</span></div>
+  <div class="st" data-s="ctrl" style="--c:var(--or)"><i class="dot"></i><b>Controller</b><span>Baca req, kirim res</span></div>
+  <div class="st" data-s="prisma" style="--c:var(--bl)"><i class="dot"></i><b>Prisma</b><span>ORM, API model</span></div>
+  <div class="st" data-s="db" style="--c:var(--bl)"><i class="dot"></i><b>PostgreSQL</b><span>Data di luar proses</span></div>
+  <div class="st" data-s="res" style="--c:var(--cy)"><i class="dot"></i><b>Response</b><span>Status + JSON</span></div>
+ </div>
+
+ <div class="sim">
+  <div class="console req">
+   <div class="row" style="justify-content:space-between">
+    <h3>Request</h3>
+    <div class="seg" role="group" aria-label="Tempat data disimpan"><button id="mArr" class="on">Array memori</button><button id="mDb">PostgreSQL</button></div>
+   </div>
+   <div class="ln">
+    <div><label for="method">Method</label><select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select></div>
+    <div><label for="path">Path</label><input id="path" value="/products" autocomplete="off" spellcheck="false"></div>
+   </div>
+   <div style="margin-top:12px"><label for="body">Body (JSON)</label><textarea id="body" rows="3" spellcheck="false">{ "name": "Penghapus", "price": 3000 }</textarea></div>
+   <div class="row" style="margin-top:14px"><button class="btn go" id="send">Kirim request</button><button class="btn" id="restart">Restart server</button></div>
+   <p class="muted" style="margin-top:18px">Atau pilih contoh:</p>
+   <div class="row" id="presets" style="margin-top:8px;gap:6px"></div>
+  </div>
+  <div class="board">
+   <div class="row" style="justify-content:space-between"><h3>Response</h3><span class="pill" id="pill">menunggu</span></div>
+   <pre id="resBody"><code>Pilih contoh atau tekan Kirim request.</code></pre>
+   <div class="log" id="log"></div>
+   <h3 id="codeTitle" style="margin-top:20px">Kode akses data</h3>
+   <pre id="code"><code>// muncul setelah request dikirim</code></pre>
+  </div>
+ </div>
+ <div class="studio">
+  <div class="row" style="justify-content:space-between"><h3 id="dataTitle" style="font-size:20px">Isi array products</h3><span class="muted" id="dataNote"></span></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th class="n">id</th><th>name</th><th class="n">price</th></tr></thead><tbody id="dataRows"></tbody></table></div>
+  <p class="muted">Simulator berjalan di browser untuk latihan; perilakunya meniru Express dan Prisma sungguhan.</p>
+ </div>
+</div></header>
+
+<nav class="top-nav"><div class="wrap">
+ <a href="#express"><span class="rd e">E</span>Express API<span class="sc" id="nav-express"></span></a>
+ <a href="#prisma"><span class="rd p">P</span>Prisma &amp; PostgreSQL<span class="sc" id="nav-prisma"></span></a>
+ <a href="#react"><span class="rd r">R</span>React<span class="sc" id="nav-react"></span></a>
+ <a href="#tugas">Tugas</a>
+</div></nav>
+
+<!-- ============ MODUL 1 ============ -->
+<section id="express">
+ <div class="mhead"><div class="wrap">
+  <div class="big">E</div>
+  <div>
+   <p class="wk">Modul 1, Minggu 9</p>
+   <h2>Express: server menerima request dan mengirim response</h2>
+   <p>Minggu sebelumnya kita bekerja di sisi client dengan HTML, CSS, dan JavaScript. Sekarang kita pindah ke server: frontend mengirim request HTTP, server membalas dengan data, biasanya JSON.</p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+
+  <div class="stop">
+   <h3>API dan isi sebuah request</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0"><b>API (Application Programming Interface)</b> adalah aturan agar satu aplikasi bisa memakai layanan aplikasi lain. Di web, frontend memanggil endpoint seperti <code>GET /products</code> dan server menjawab dengan JSON.</p>
+     <p><b>Method + URL</b> menentukan apa yang diminta. <b>Header</b> membawa metadata seperti jenis data dan autentikasi. <b>Body</b> membawa data yang akan diproses, biasanya pada POST dan PUT.</p>
+    </div>
+<pre style="margin-top:0"><code>PUT /hello/3
+Content-Type: application/json
+
+{ "nama": "Jhon", "usia": 32 }</code></pre>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Method dan status code</h3>
+   <div class="two" style="margin-top:4px">
+    <div class="scroll"><table class="tbl"><thead><tr><th>Method</th><th>Operasi</th><th>Contoh endpoint</th></tr></thead><tbody>
+     <tr><td><b>GET</b></td><td>Membaca</td><td class="mono">/products</td></tr>
+     <tr><td><b>POST</b></td><td>Menambah</td><td class="mono">/products</td></tr>
+     <tr><td><b>PUT</b></td><td>Mengganti</td><td class="mono">/products/:id</td></tr>
+     <tr><td><b>DELETE</b></td><td>Menghapus</td><td class="mono">/products/:id</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Kode</th><th>Artinya</th><th>Contoh</th></tr></thead><tbody>
+     <tr><td><b>2xx</b></td><td>Berhasil diproses</td><td>200 OK, 201 Created</td></tr>
+     <tr><td><b>4xx</b></td><td>Permintaannya bermasalah</td><td>400, 404 Not Found</td></tr>
+     <tr><td><b>5xx</b></td><td>Server gagal memproses</td><td>500 Internal Server Error</td></tr>
+    </tbody></table></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Empat konsep inti Express</h3>
+   <p>Express adalah framework web untuk Node.js. Node.js menjalankan kodenya; Express membantu mengatur route dan middleware.</p>
+   <div class="terms">
+    <div><h4><code>app.listen(3000)</code></h4><p>Menyalakan server di port 3000.</p></div>
+    <div><h4><code>app.get()</code>, <code>app.post()</code></h4><p>Routing: memilih handler berdasarkan method dan path. Path sama dengan method berbeda bisa punya handler berbeda.</p></div>
+    <div><h4><code>app.use()</code></h4><p>Memasang middleware atau router. Middleware berjalan sebelum handler: logging, autentikasi, validasi.</p></div>
+    <div><h4><code>next()</code></h4><p>Dipanggil middleware jika request boleh lanjut ke handler berikutnya.</p></div>
+   </div>
+<pre><code>// middleware: catat dulu, lalu teruskan
+app.use((req, res, next) =&gt; {
+  console.log(req.method, req.url);
+  next();
+});
+
+// route + handler
+app.get('/hello', (req, res) =&gt; {
+  const nama = req.query.nama || 'World';
+  res.status(200).json({ message: `Halo, ${nama}!` });
+});
+
+app.listen(3000);</code></pre>
+   <div class="note"><p>Coba di simulator atas: pilih <b>GET /hello?nama=Anas</b>, lalu <b>Rute salah</b> untuk melihat kereta berhenti di stasiun Route dengan 404.</p></div>
+  </div>
+
+  <div class="stop">
+   <h3>Memecah kode ke beberapa folder</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0">Kalau semuanya ada di <code>index.ts</code>, kode sulit dicari, alur request tidak terlihat, dan file makin panjang setiap ada endpoint baru.</p>
+     <div class="scroll"><table class="tbl"><tbody>
+      <tr><td class="mono">index.ts</td><td>Menyalakan server dengan <code>app.listen()</code></td></tr>
+      <tr><td class="mono">app.ts</td><td>Memasang middleware dan router</td></tr>
+      <tr><td class="mono">routes/</td><td>Memasangkan method + URL ke controller</td></tr>
+      <tr><td class="mono">controllers/</td><td>Membaca request, mengirim response</td></tr>
+      <tr><td class="mono">middleware/</td><td>Pemeriksaan sebelum controller</td></tr>
+     </tbody></table></div>
+    </div>
+<pre style="margin-top:0"><code>express-demo-pemweb/
+└── src/
+    ├── controllers/
+    │   └── hello.controller.ts
+    ├── middleware/
+    │   └── request-logger.ts
+    ├── routes/
+    │   └── hello.routes.ts
+    ├── app.ts
+    └── index.ts</code></pre>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: kode ini masuk ke mana?</h3>
+   <p>Pilih file atau folder yang tepat untuk tiap potongan kode.</p>
+   <div class="sort" id="sort"></div>
+   <p class="score" id="sortScore" style="margin-top:16px"></p>
+  </div>
+
+  <div class="stop end">
+   <h3>Kuis Modul 1</h3>
+   <div class="quiz" id="quiz-express"></div>
+   <div class="row"><span class="score" id="score-express"></span><button class="btn" data-reset="express">Ulangi kuis</button></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ MODUL 2 ============ -->
+<section id="prisma">
+ <div class="mhead"><div class="wrap">
+  <div class="big">P</div>
+  <div>
+   <p class="wk">Modul 2, Minggu 10</p>
+   <h2>Prisma &amp; PostgreSQL: data tetap ada setelah server restart</h2>
+   <p>Endpoint dan bentuk response boleh sama. Yang berubah adalah tempat data disimpan: dari array di memori proses Express ke PostgreSQL, di luar proses aplikasi.</p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+
+  <div class="stop">
+   <h3>Masalah menyimpan data di array</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+<pre style="margin-top:0"><code>function createProduct(req, res) {
+  const { name, price } = req.body;
+  const product = { id: nextId++, name, price };
+  products.push(product);
+  res.status(201).json(product);
+}</code></pre>
+     <p>POST berhasil. Lalu Express dimulai ulang, dan produk baru <b>hilang</b> karena array kembali ke nilai awal.</p>
+    </div>
+    <div class="explain">
+     <h4>Buktikan sendiri di simulator</h4>
+     <ol class="steps">
+      <li>Pilih <b>Array memori</b>, lalu kirim contoh <b>POST produk baru</b>.</li>
+      <li>Tekan <b>Restart server</b>. Produk barunya hilang.</li>
+      <li>Ganti ke <b>PostgreSQL</b>, ulangi POST, lalu restart. Datanya tetap ada, dan papan Response menampilkan perintah Prisma beserta SQL-nya.</li>
+     </ol>
+     <a class="btn" href="#pipe" style="display:inline-grid;place-items:center;text-decoration:none;margin-top:14px">Buka simulator</a>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>PostgreSQL, ORM, dan Prisma</h3>
+   <div class="terms">
+    <div><h4>PostgreSQL</h4><p>Database relasional open source. Menyimpan data, menjalankan SQL, dan menjaga aturan tabel. SQL dan relasi yang sudah dipelajari langsung terpakai.</p></div>
+    <div><h4>Penghubung</h4><p>Express perlu library akses database: <b>driver</b> (pg), <b>query builder</b> (Knex), atau <b>ORM</b> (Prisma, Drizzle, Sequelize).</p></div>
+    <div><h4>ORM</h4><p>Memetakan objek aplikasi ke tabel. CRUD memakai API model seperti <code>create()</code> dan <code>findMany()</code>, tetap dijalankan sebagai SQL.</p></div>
+    <div><h4>Prisma</h4><p>Satu <code>schema.prisma</code> untuk tiga alat: <b>Client</b> untuk query, <b>Migrate</b> untuk perubahan struktur, <b>Studio</b> untuk melihat data di localhost:5555.</p></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: Prisma Client dan SQL yang setara</h3>
+   <p>Pilih operasi. Tujuannya sama, cara menulisnya berbeda.</p>
+   <div class="ops" id="ops"></div>
+   <div class="two" style="margin-top:16px">
+    <div><span class="cap">Prisma Client</span><pre id="opP"><code></code></pre></div>
+    <div><span class="cap">SQL (disederhanakan)</span><pre id="opS"><code></code></pre></div>
+   </div>
+   <div class="two" style="margin-top:16px">
+    <div><span class="cap">Contoh hasil</span><pre id="opR"><code></code></pre></div>
+    <div class="explain" id="opN" style="margin-top:28px"></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: anatomi model</h3>
+   <p>Klik bagian yang disorot untuk melihat artinya.</p>
+   <div class="two" style="margin-top:4px">
+<pre id="schema"><code>model Candidate {
+  id        Int      <button class="tok" data-k="id">@id</button> <button class="tok" data-k="auto">@default(autoincrement())</button>
+  name      String
+  email     String   <button class="tok" data-k="uniq">@unique</button>
+  status    <button class="tok" data-k="opt">String?</button>  @default("NEW")
+  createdAt DateTime <button class="tok" data-k="now">@default(now())</button>
+  applications <button class="tok" data-k="rel">Application[]</button>
+}</code></pre>
+    <div class="explain" id="anat" aria-live="polite" style="margin-top:12px"><h4>Pilih atribut di kiri</h4><p>Penjelasannya muncul di sini.</p></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Migration: perubahan struktur yang tercatat</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0">Kebutuhan baru: kandidat punya nomor telepon. Setelah <code>phone String?</code> ditulis di schema, apakah kolomnya sudah ada di database? <b>Belum.</b> Perubahannya harus diterapkan lewat migration.</p>
+     <p>Kalau diubah manual, laptop Anda punya kolom <code>phone</code> tapi laptop teman belum, dan kode yang sama bisa gagal. Migration menyimpan perubahan sebagai file SQL yang bisa ditinjau dan diterapkan berurutan oleh seluruh tim.</p>
+     <div class="note"><p>Rollback struktur, misalnya menghapus kolom lewat migration baru, tidak memulihkan data. Data tetap perlu backup.</p></div>
+    </div>
+    <div class="explain">
+     <h4>Latihan: urutkan langkahnya</h4>
+     <p class="muted" style="margin-top:6px">Klik langkah sesuai urutan yang benar.</p>
+     <ul class="order" id="order"></ul>
+     <ol class="chosen" id="chosen"></ol>
+     <p class="fb" id="orderFb"></p>
+     <button class="btn" id="orderReset" style="margin-top:10px">Ulangi</button>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Konfigurasi koneksi di Prisma 7</h3>
+   <div class="two">
+<pre><code>// prisma/schema.prisma
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+datasource db {
+  provider = "postgresql"
+}
+model Mahasiswa {
+  id   Int    @id @default(autoincrement())
+  nama String
+  @@map("mahasiswa")
+}</code></pre>
+<pre><code>// prisma.config.js
+import "dotenv/config";
+import { defineConfig, env } from "prisma/config";
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: { path: "prisma/migrations" },
+  datasource: { url: env("DATABASE_URL") },
+});
+
+// .env menyimpan DATABASE_URL
+// lib/prisma.js membuat client dengan adapter PostgreSQL</code></pre>
+   </div>
+   <p><b>Generator</b> menentukan client yang dihasilkan. <b>Datasource</b> menentukan database yang diakses. <b>Model</b> menentukan data yang dikelola aplikasi.</p>
+  </div>
+
+  <div class="stop end">
+   <h3>Kuis Modul 2</h3>
+   <div class="quiz" id="quiz-prisma"></div>
+   <div class="row"><span class="score" id="score-prisma"></span><button class="btn" data-reset="prisma">Ulangi kuis</button></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- ============ MODUL 3 ============ -->
+<section id="react">
+ <div class="mhead"><div class="wrap">
+  <div class="big">R</div>
+  <div>
+   <p class="wk">Modul 3, React JS</p>
+   <h2>React: dari tampilan berulang ke komponen</h2>
+   <p>Situs berita dan video menampilkan banyak kartu dengan susunan sama dan isi berbeda. Menyalin HTML untuk tiap kartu membuat perubahan desain harus diulang di mana-mana, dan data yang berubah makin sulit diikuti.</p>
+  </div>
+ </div></div>
+ <div class="wrap"><div class="route">
+
+  <div class="stop">
+   <h3>Apa yang dibantu React</h3>
+   <div class="terms">
+    <div><h4>Pustaka antarmuka</h4><p>React adalah pustaka JavaScript untuk membuat UI dari komponen. Kita menentukan tampilan dari data; saat data berubah, React memperbarui DOM yang terkait.</p></div>
+    <div><h4>Komponen dipakai ulang</h4><p>Satu komponen kartu menampilkan banyak berita. Perbaikan di satu komponen berlaku untuk semua pemakainya.</p></div>
+    <div><h4>Posisinya</h4><p>React memakai JavaScript. CSS tetap mengatur gaya, browser tetap menampilkan elemen DOM.</p></div>
+    <div><h4>Batasnya</h4><p>Perlu dipelajari dan butuh alat bantu seperti Vite. Performa tetap bergantung pada cara aplikasinya dibuat.</p></div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Latihan: satu komponen, banyak data</h3>
+   <p>Ubah data atau desain komponen. Semua kartu ikut berubah karena dibuat dari satu komponen <code>BeritaCard</code>.</p>
+   <div class="two" style="margin-top:18px">
+    <div>
+     <div class="explain">
+      <h4>Data (state <code>berita</code>)</h4>
+      <div id="edList" style="margin-top:6px"></div>
+      <button class="btn" id="addNews" style="margin-top:10px">Tambah berita</button>
+      <div style="margin-top:16px"><label for="cari">Cari judul (state <code>cari</code>)</label><input id="cari" placeholder="Misalnya: react"></div>
+      <div class="row" style="margin-top:16px">
+       <div class="seg" role="group" aria-label="Desain komponen"><button id="vK" class="on">Kartu</button><button id="vB">Baris</button></div>
+       <label class="check"><input type="checkbox" id="showLb" checked> Tampilkan label</label>
+      </div>
+     </div>
+     <pre id="jsx"><code></code></pre>
+    </div>
+    <div>
+     <div class="row" style="justify-content:space-between"><h4>Hasil di browser</h4><span class="muted mono" id="cnt"></span></div>
+     <div class="news" id="news"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>JSX: mirip HTML, dengan aturan</h3>
+   <div class="two" style="margin-top:12px">
+    <div>
+     <p style="margin-top:0">JSX adalah penulisan mirip HTML di dalam JavaScript. <code>{judul}</code> mengambil nilai variabel; Vite mengubah JSX menjadi JavaScript biasa untuk browser.</p>
+     <div class="terms" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 24px">
+      <div><h4>Satu pembungkus</h4><p><code>&lt;div&gt;</code> atau Fragment <code>&lt;&gt;…&lt;/&gt;</code></p></div>
+      <div><h4>Tag ditutup</h4><p><code>&lt;img /&gt;</code>, <code>&lt;input /&gt;</code></p></div>
+      <div><h4>className</h4><p>untuk kelas CSS, bukan <code>class</code></p></div>
+      <div><h4>Kurung kurawal</h4><p><code>{nama}</code>, <code>{harga * jumlah}</code></p></div>
+     </div>
+    </div>
+    <div>
+     <h4>Latihan: valid atau salah?</h4>
+     <div class="quiz" id="jsxq"></div>
+    </div>
+   </div>
+  </div>
+
+  <div class="stop">
+   <h3>Bagaimana aplikasi mulai tampil?</h3>
+   <p>Klik tiap stasiun untuk melihat isi berkasnya.</p>
+   <div class="line flowline" id="flow" style="grid-template-columns:repeat(5,minmax(0,1fr));margin-top:22px"></div>
+   <div class="two" style="margin-top:8px">
+    <pre id="flowCode"><code></code></pre>
+    <p id="flowTx" style="margin-top:14px"></p>
+   </div>
+  </div>
+
+  <div class="stop end">
+   <h3>Kuis Modul 3</h3>
+   <div class="quiz" id="quiz-react"></div>
+   <div class="row"><span class="score" id="score-react"></span><button class="btn" data-reset="react">Ulangi kuis</button></div>
+  </div>
+ </div></div>
+</section>
+
+<section class="finale" id="tugas"><div class="wrap">
+ <h2>Semua jalur bertemu</h2>
+ <p>Request berangkat dari React, melewati Express dan Prisma, sampai ke PostgreSQL, lalu kembali sebagai JSON yang ditampilkan React.</p>
+ <div class="line" style="padding-top:0;margin-top:30px">
+  <div class="st" style="--c:var(--cy)"><i class="dot"></i><b>User</b><span>Klik tombol</span></div>
+  <div class="st" style="--c:var(--cy)"><i class="dot"></i><b>React</b><span>fetch ke API</span></div>
+  <div class="st" style="--c:var(--or)"><i class="dot"></i><b>Middleware</b><span>Cek request</span></div>
+  <div class="st" style="--c:var(--or)"><i class="dot"></i><b>Routes</b><span>Pilih controller</span></div>
+  <div class="st" style="--c:var(--or)"><i class="dot"></i><b>Controller</b><span>Olah request</span></div>
+  <div class="st" style="--c:var(--bl)"><i class="dot"></i><b>Prisma</b><span>Query bertipe</span></div>
+  <div class="st" style="--c:var(--bl)"><i class="dot"></i><b>PostgreSQL</b><span>Simpan data</span></div>
+ </div>
+ <h3 style="margin-top:clamp(36px,5vw,60px);color:#fff">Tugas</h3>
+ <div class="terms">
+  <div><h4>Minggu 9</h4><p>Proyek bertema bebas: Express sebagai back-end, HTML/CSS/JS sebagai front-end. Wajib ada GET untuk menampilkan semua data, POST lewat form, PUT lewat fitur Edit, dan DELETE lewat tombol Hapus. Kumpulkan ZIP tanpa <code>node_modules</code> dan <code>dist</code>, plus screenshot.</p></div>
+  <div><h4>Minggu 10</h4><p>Lanjutkan proyek sebelumnya dengan Prisma dan Neon Postgres, lalu demokan. Kumpulkan link repository GitHub dan laporan evidence: screenshot skenario serta kondisi database sebelum dan sesudah.</p></div>
+  <div><h4>Praktik React</h4><p>Ikuti tutorial papan tugas dari materi: <a href="https://tutorial-react-papan-tugas-its.gagatsatya.chatgpt.site/">tutorial-react-papan-tugas-its</a>.</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap muted">Disusun dari slide Pemrograman Web: ExpressJS (Minggu 9), PostgreSQL &amp; Prisma (Minggu 10), dan React JS. Progres kuis tersimpan di browser ini.</div></footer>
+
+<script src="js/utils.js"></script>
+<script src="js/simulator.js"></script>
+<script src="js/modul-express.js"></script>
+<script src="js/modul-prisma.js"></script>
+<script src="js/modul-react.js"></script>
+<script src="js/kuis.js"></script>
+</body>
+</html>

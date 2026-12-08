@@ -1,0 +1,236 @@
+/* =========================================================
+   style.css — tampilan Modul Pemrograman Web (tema peta jalur kereta)
+   Urutan bagian: warna & dasar, top (judul), transit line, simulator,
+   nav, modules, sort game, explorer, react playground, quiz, finale,
+   lalu aturan responsif (@media) di paling bawah.
+   ========================================================= */
+
+/* ---------- warna & dasar ---------- */
+/* Ganti nilai di sini untuk mengubah warna seluruh halaman. */
+:root{
+ color-scheme:light;
+ --bg:#ffffff;     /* latar halaman */
+ --ink:#14181f;    /* warna teks utama */
+ --mut:#545d6a;    /* teks sekunder */
+ --rule:#dde2e8;   /* garis pemisah & border */
+ --soft:#f2f4f7;   /* latar lembut (code inline, hover) */
+ --or:#e8590c;     /* jalur Express (oranye) */
+ --bl:#2450d8;     /* jalur Prisma & PostgreSQL (biru) */
+ --cy:#0a95b4;     /* jalur React (cyan) */
+ --ok:#1a8f4e;     /* jawaban benar / status 2xx */
+ --err:#d7263d;    /* jawaban salah / status 4xx */
+ --board:#172029;  /* papan gelap: response & blok kode */
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,80px);letter-spacing:-.04em;line-height:.98}
+h2{font-size:clamp(32px,4.4vw,54px);letter-spacing:-.035em}
+h3{font-size:26px}
+h4{font-size:19px;letter-spacing:-.01em}
+p{margin:.55em 0 0;max-width:66ch}
+a{color:inherit;text-underline-offset:3px}
+b{font-weight:800}
+code,pre,.mono{font-family:"Overpass Mono",ui-monospace,monospace;font-size:14.5px}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;overflow-wrap:anywhere}
+pre{margin:12px 0 0;background:var(--board);color:#e9edf2;padding:16px 18px;border-radius:10px;overflow-x:auto;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.muted{color:var(--mut);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.rd{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 14px Overpass,sans-serif;color:#fff;flex:none}
+.rd.e{background:#e8590c}.rd.p{background:#2450d8}.rd.r{background:#0a95b4}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:46px;padding:10px 20px;border-radius:99px;border:2px solid var(--ink);background:transparent;font-weight:800}
+.btn:hover{background:var(--soft)}
+.btn.go{background:var(--ink);color:var(--bg)}
+.btn.go:hover{opacity:.88}
+:is(button,input,select,textarea,a):focus-visible{outline:3px solid var(--bl);outline-offset:3px}
+.chip{min-height:40px;padding:7px 14px;border-radius:99px;border:2px solid var(--rule);background:var(--bg);font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip .m{font-size:12px;font-weight:800;color:var(--mut)}
+.chip.on .m{color:inherit}
+input,select,textarea{font:16px Overpass,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--rule);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input:hover,select:hover,textarea:hover{border-color:var(--mut)}
+textarea{font-family:"Overpass Mono",monospace;font-size:14.5px;resize:vertical}
+textarea:disabled{opacity:.45}
+label{font-size:15px;font-weight:800;display:block;margin-bottom:5px}
+
+/* ---------- top ---------- */
+.top{padding-block:clamp(22px,3vw,36px) 0}
+.brand{display:flex;gap:6px;align-items:center;font-weight:800;font-size:15px}
+.brand span:last-child{margin-left:6px}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-top:clamp(22px,3.4vw,44px)}
+.hero p{font-size:19px;color:var(--mut);margin:0}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:15px;font-weight:600}
+.legend span{display:inline-flex;gap:8px;align-items:center}
+.legend i{width:26px;height:6px;border-radius:3px;display:inline-block}
+
+/* ---------- transit line ---------- */
+.line{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding-top:60px;margin-top:clamp(24px,3vw,40px)}
+.st{position:relative;text-align:center;padding:0 4px;background:none;border:0;font:inherit;color:inherit}
+.st .dot{display:block;width:32px;height:32px;border-radius:50%;background:var(--bg);border:7px solid var(--c);margin:0 auto 10px;position:relative;z-index:1;transition:background .2s,box-shadow .2s}
+.st::after{content:"";position:absolute;top:13px;left:50%;width:100%;height:6px;background:var(--c)}
+.st:last-child::after{display:none}
+.st b{display:block;font-size:17px;letter-spacing:-.01em}
+.st span{display:block;font-size:14px;color:var(--mut);line-height:1.35;margin-top:2px}
+.st.on .dot{background:var(--c);box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 22%,transparent)}
+.st.bad .dot{background:var(--err);border-color:var(--err);box-shadow:0 0 0 7px color-mix(in srgb,var(--err) 22%,transparent)}
+.st.bad b{color:var(--err)}
+.st.off .dot{border-style:dashed;background:var(--bg)}
+.st.off b,.st.off span{opacity:.45}
+.st.off::after,.st.pre-off::after{background:repeating-linear-gradient(90deg,var(--c) 0 9px,transparent 9px 16px)}
+.train{position:absolute;left:0;top:0;z-index:2;background:var(--ink);color:var(--bg);font:600 14px "Overpass Mono",monospace;padding:7px 14px;border-radius:99px;white-space:nowrap;transition:transform .3s cubic-bezier(.5,0,.25,1);pointer-events:none}
+.train::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.train.side::after{display:none}
+.flowline{padding-top:0}
+.flowline .st{cursor:pointer;border-radius:12px;padding:0 6px 10px}
+.flowline .st:hover b{text-decoration:underline}
+
+/* ---------- simulator ---------- */
+.sim{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-top:30px}
+.console{border:2px solid var(--ink);border-radius:16px;padding:20px}
+.console h3,.board h3{font-size:20px}
+.req .ln{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;margin-top:14px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:6px 14px;min-height:38px;border-radius:99px;font-weight:800;font-size:15px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.board{background:var(--board);color:#e9edf2;border-radius:16px;padding:20px}
+.board pre{background:rgba(255,255,255,.06);margin-top:12px}
+.board .muted{color:#a3adba}
+.pill{font:800 15px Overpass,sans-serif;padding:4px 12px;border-radius:99px;background:#3a4553;color:#fff;white-space:nowrap}
+.pill.s2{background:#1a8f4e}.pill.s4{background:#d7263d}
+.log{font:14px/1.6 "Overpass Mono",monospace;color:#a3adba;margin-top:10px;white-space:pre-wrap}
+.studio{margin-top:18px;border-top:2px solid var(--ink);padding-top:14px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.flash{animation:fl 1s}
+@keyframes fl{from{background:color-mix(in srgb,var(--bl) 18%,transparent)}to{background:transparent}}
+
+/* ---------- nav ---------- */
+nav.top-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--ink);margin-top:clamp(36px,5vw,64px)}
+nav.top-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px;align-items:center}
+nav.top-nav a{flex:none;text-decoration:none;padding:7px 12px;border-radius:99px;font-weight:800;font-size:15px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
+nav.top-nav a:hover{background:var(--soft)}
+nav.top-nav .sc{font-weight:600;color:var(--mut);font-size:14px}
+
+/* ---------- modules ---------- */
+.mhead{padding-block:clamp(36px,5vw,72px);color:var(--lt);background:var(--lb)}
+.mhead .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+.mhead .big{width:clamp(64px,8vw,96px);height:clamp(64px,8vw,96px);border-radius:50%;background:var(--lt);color:var(--lb);display:grid;place-items:center;font:800 clamp(30px,4vw,48px) Overpass,sans-serif}
+.mhead .wk{font-weight:800;margin:0 0 8px;font-size:17px}
+.mhead p{font-size:19px;max-width:62ch}
+.mhead code{background:rgba(255,255,255,.22)}
+#express{--lc:var(--or);--lb:#e8590c;--lt:#14181f}
+#prisma{--lc:var(--bl);--lb:#2450d8;--lt:#ffffff}
+#react{--lc:var(--cy);--lb:#0a95b4;--lt:#ffffff}
+.route{position:relative;padding:clamp(36px,4vw,56px) 0 8px 52px}
+.route::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:6px;background:var(--lc);border-radius:3px}
+.stop{position:relative;padding-bottom:clamp(40px,5vw,64px)}
+.stop::before{content:"";position:absolute;left:-52px;top:-3px;width:32px;height:32px;border-radius:50%;background:var(--bg);border:7px solid var(--lc)}
+.stop.end::before{background:var(--lc)}
+.stop>h3+p{margin-top:12px}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:26px 34px;margin-top:20px}
+.terms>div{border-top:2px solid var(--rule);padding-top:14px}
+.terms p{font-size:16px;margin-top:6px}
+.tbl{margin-top:14px}
+.note{border-left:6px solid var(--lc);padding:4px 0 4px 16px;margin-top:16px}
+.note p:first-child{margin-top:0}
+ol.steps{padding-left:22px;margin:10px 0 0}
+ol.steps li{margin:6px 0}
+
+/* sort game */
+.sort{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px}
+.sitem pre{margin-top:0;font-size:13.5px}
+.sitem .row{margin-top:10px;gap:6px}
+.fb{font-size:15.5px;margin-top:8px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--err)}
+.chip.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.chip.wrong{background:var(--err);color:#fff;border-color:var(--err)}
+.chip:disabled{cursor:default}
+.chip:disabled:not(.right):not(.wrong){opacity:.5}
+.score{font-weight:800;font-size:20px}
+
+/* explorer */
+.ops{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.cap{font-weight:800;font-size:15px;color:var(--mut)}
+.tok{background:color-mix(in srgb,#7d98ff 30%,transparent);border:0;border-radius:4px;color:inherit;font:inherit;padding:0 3px;cursor:pointer}
+.tok:hover{background:color-mix(in srgb,#7d98ff 55%,transparent)}
+.tok.on{background:#2450d8;color:#fff}
+.explain{border:2px solid var(--lc);border-radius:16px;padding:20px}
+.order{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.order button{text-align:left;width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);font-size:16px}
+.order button:hover:not(:disabled){border-color:var(--lc)}
+.order button:disabled{opacity:.35;cursor:default}
+ol.chosen{padding-left:24px;margin:12px 0 0}
+ol.chosen li{padding:3px 0;font-weight:600}
+
+/* react playground */
+.news{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:12px}
+.news.baris{grid-template-columns:minmax(0,1fr)}
+.kartu{border:2px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--bg)}
+.kartu .gb{height:96px;display:grid;place-items:center;font:800 40px Overpass,sans-serif;color:#fff}
+.kartu .tx{padding:12px 14px}
+.kartu h4{font-size:17px;line-height:1.25}
+.kartu .lb{display:inline-block;font-size:13px;font-weight:800;margin-top:8px;padding:2px 10px;border-radius:99px;background:var(--soft)}
+.news.baris .kartu{display:grid;grid-template-columns:96px minmax(0,1fr)}
+.news.baris .kartu .gb{height:auto;min-height:76px;font-size:28px}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) 120px 46px;gap:6px;margin-top:8px}
+.ed button{border:2px solid var(--rule);border-radius:10px;background:var(--bg);min-height:46px;font-weight:800}
+.ed button:hover{border-color:var(--err);color:var(--err)}
+.check{display:inline-flex !important;gap:8px;align-items:center;margin:0 !important;font-weight:600 !important}
+.check input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
+
+/* quiz */
+.quiz{display:grid;margin-top:14px}
+.q{border-top:2px solid var(--rule);padding:20px 0}
+.q .qt{font-weight:800;font-size:19px;margin:0;letter-spacing:-.01em}
+.q .opts{display:grid;gap:8px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.q .opts button{display:flex;gap:12px;align-items:center;text-align:left;min-height:50px;padding:8px 14px 8px 8px;border-radius:12px;border:2px solid var(--rule);background:var(--bg);font-size:16px}
+.q .opts button i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-weight:800;font-size:14px}
+.q .opts button:hover:not(:disabled){border-color:var(--ink)}
+.q .opts button:disabled{cursor:default}
+.q .opts button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.q .opts button.wrong{background:var(--err);color:#fff;border-color:var(--err)}
+.q .opts button.right i,.q .opts button.wrong i{background:rgba(255,255,255,.25)}
+.q.mini .qt{font-family:"Overpass Mono",monospace;font-weight:600;font-size:15px}
+.q.mini .opts{grid-template-columns:1fr 1fr}
+
+/* finale */
+.finale{background:var(--board);color:#e9edf2;padding-block:clamp(40px,6vw,88px)}
+.finale .st b{color:#e9edf2}.finale .st span{color:#a3adba}
+.finale .st .dot{background:var(--board)}
+.finale h2{color:#fff}
+.finale a{color:#fff}
+.finale .terms>div{border-color:rgba(255,255,255,.18)}
+.finale code{background:rgba(255,255,255,.12)}
+footer{padding-block:28px}
+
+@media(max-width:900px){.sim,.two,.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .line{grid-template-columns:minmax(0,1fr);padding-top:0}
+ .st{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:16px;text-align:left;padding:0 0 18px}
+ .st .dot{margin:0;grid-row:1/3}
+ .st::after{top:16px;left:13px;width:6px;height:100%}
+ .st.off::after,.st.pre-off::after{background:repeating-linear-gradient(180deg,var(--c) 0 9px,transparent 9px 16px)}
+ .st b{align-self:end}
+ .flowline .st{padding:0 0 18px}
+ #pipe{padding-right:min(44%,170px)}
+ .train.side{max-width:min(44%,170px);overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .req .ln{grid-template-columns:minmax(0,1fr)}
+ .ed{grid-template-columns:minmax(0,1fr) 46px}.ed input:nth-child(2){grid-column:1/-1;grid-row:2}
+ .route{padding-left:40px}.route::before{left:9px}.stop::before{left:-40px;width:26px;height:26px;border-width:6px;top:0}
+ .mhead .wrap{grid-template-columns:minmax(0,1fr)}
+ table{font-size:14px}th,td{padding:7px 5px}
+ .console,.board{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flash{animation:none}.train,.st .dot{transition:none}}
